@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ClassR | کلاس معلم</title>
+
+    <link rel="stylesheet" href="css/classroom-teacher.css">
+
+    <style>
+        .class-manager {
+            background: #15191F;
+            border: 1px solid #292F38;
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+
+        .class-manager h2 {
+            margin-top: 0;
+            color: white;
+        }
+
+        .class-create-form {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .class-create-form input,
+        .class-create-form select {
+            width: 100%;
+            min-width: 0;
+            padding: 12px;
+            border-radius: 9px;
+            border: 1px solid #292F38;
+            background: #1D232B;
+            color: white;
+            font-family: inherit;
+        }
+
+        .class-create-form button {
+            grid-column: 1 / -1;
+        }
+
+        .class-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .class-item {
+            background: #1D232B;
+            border: 1px solid #292F38;
+            border-radius: 10px;
+            padding: 14px;
+            color: white;
+        }
+
+        .class-item.active {
+            border-color: #6C9EFF;
+        }
+
+        .class-item h3 {
+            margin: 0 0 8px;
+        }
+
+        .class-item p {
+            color: #A6ADB7;
+            margin: 0 0 12px;
+        }
+
+        .class-item button {
+            width: 100%;
+            padding: 8px;
+            border: 0;
+            border-radius: 7px;
+            background: #6C9EFF;
+            color: #0B0D10;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .class-empty {
+            color: #A6ADB7;
+            padding: 12px;
+        }
+
+        @media(max-width: 600px) {
+            .class-create-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <header class="topbar">
+
+        <div class="brand">
+            <div class="brand-icon">C</div>
+
+            <div>
+                <h1>ClassR</h1>
+                <span>کلاس آنلاین معلم</span>
+            </div>
+        </div>
+
+        <div class="class-info">
+            <span class="live-dot"></span>
+            <span>کلاس فعال</span>
+            <span class="class-code" id="classCode">بدون کلاس</span>
+        </div>
+
+        <button class="leave-btn" id="leaveBtn">
+            خروج از کلاس
+        </button>
+
+    </header>
+
+    <main class="layout">
+
+        <aside class="sidebar">
+
+            <section class="panel people-panel">
+
+                <div class="panel-title">
+                    <h2>شرکت‌کنندگان</h2>
+                    <span id="peopleCount">۰</span>
+                </div>
+
+                <div id="peopleList" class="people-list">
+                    <div class="empty-state">
+                        هنوز دانش‌آموزی وارد نشده است.
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="panel requests-panel">
+
+                <div class="panel-title">
+                    <h2>درخواست‌ها</h2>
+                    <span id="requestCount">۰</span>
+                </div>
+
+                <div id="requestList" class="request-list">
+                    <div class="empty-state">
+                        درخواستی وجود ندارد.
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="panel chat-panel" id="chatSection">
+
+                <div class="panel-title">
+                    <h2>گفت‌وگوی کلاس</h2>
+
+                    <button class="icon-btn" id="closeChatBtn">
+                        ×
+                    </button>
+                </div>
+
+                <div id="messages" class="messages">
+                    <div class="system-message">
+                        به کلاس آنلاین ClassR خوش آمدید.
+                    </div>
+                </div>
+
+                <form id="messageForm" class="message-form">
+
+                    <input
+                        id="messageInput"
+                        type="text"
+                        placeholder="پیام خود را بنویسید..."
+                        autocomplete="off"
+                    >
+
+                    <button type="submit">ارسال</button>
+
+                </form>
+
+            </section>
+
+        </aside>
+
+        <section class="class-area">
+
+            <!-- CLASS MANAGER -->
+
+            <section class="class-manager">
+
+                <h2>مدیریت کلاس‌های من</h2>
+
+                <form id="createClassForm" class="class-create-form">
+
+                    <input
+                        type="text"
+                        id="newClassName"
+                        placeholder="نام کلاس؛ مثلاً هشتم الف"
+                        maxlength="60"
+                        required
+                    >
+
+                    <select id="newClassSubject" required>
+
+                        <option value="">انتخاب درس</option>
+
+                        <option value="ریاضی">ریاضی</option>
+                        <option value="علوم">علوم</option>
+                        <option value="تفکر و سبک زندگی">تفکر و سبک زندگی</option>
+                        <option value="عربی">عربی</option>
+                        <option value="فارسی">فارسی</option>
+                        <option value="زبان">زبان</option>
+                        <option value="ورزش">ورزش</option>
+                        <option value="کار و فناوری">کار و فناوری</option>
+                        <option value="نگارش">نگارش</option>
+                        <option value="فرهنگ و هنر">فرهنگ و هنر</option>
+                        <option value="پیام‌های آسمانی">پیام‌های آسمانی</option>
+                        <option value="مطالعات">مطالعات</option>
+                        <option value="قرآن">قرآن</option>
+
+                    </select>
+
+                    <button type="submit" class="primary-btn">
+                        + ساخت کلاس جدید
+                    </button>
+
+                </form>
+
+                <div id="classList" class="class-list">
+
+                    <div class="class-empty">
+                        هنوز کلاسی نساخته‌اید.
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- STAGE -->
+
+            <div class="stage">
+
+                <div class="stage-header">
+
+                    <div>
+                        <h2 id="activeClassTitle">فضای تدریس</h2>
+                        <p id="activeClassSubject">
+                            ابتدا یک کلاس انتخاب کنید.
+                        </p>
+                    </div>
+
+                    <button id="shareScreenBtn" class="primary-btn">
+                        اشتراک‌گذاری صفحه
+                    </button>
+
+                </div>
+
+                <div class="presentation" id="presentation">
+
+                    <div class="presentation-content">
+
+                        <div class="presentation-icon">▣</div>
+
+                        <h2>صفحه تدریس</h2>
+
+                        <p>
+                            برای نمایش محتوای آموزشی، صفحه خود را به اشتراک بگذارید.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- VIDEOS -->
+
+            <div class="video-section">
+
+                <div class="video-card teacher-video">
+
+                    <video id="teacherPreview" autoplay muted playsinline></video>
+
+                    <div id="teacherPlaceholder" class="video-placeholder">
+
+                        <div class="avatar">م</div>
+                        <span>تصویر معلم</span>
+
+                    </div>
+
+                    <span class="video-name">شما (معلم)</span>
+
+                    <span id="teacherCameraStatus" class="video-status">
+                        دوربین خاموش
+                    </span>
+
+                </div>
+
+                <div id="studentVideoList" class="student-video-list">
+
+                    <div class="video-placeholder student-placeholder">
+
+                        <div class="avatar">دانش‌آموز</div>
+                        <span>تصویر دانش‌آموزان</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- TOOLBAR -->
+
+            <div class="toolbar">
+
+                <button id="micBtn" class="tool-btn">
+                    🎙️ <span>میکروفون</span>
+                </button>
+
+                <button id="cameraBtn" class="tool-btn">
+                    📷 <span>دوربین</span>
+                </button>
+
+                <button id="chatBtn" class="tool-btn">
+                    💬 <span>گفت‌وگو</span>
+                </button>
+
+                <button id="fileBtn" class="tool-btn">
+                    📁 <span>انتخاب فایل</span>
+                </button>
+
+                <input type="file" id="fileInput" hidden>
+
+            </div>
+
+            <div class="status-bar">
+
+                <span id="teacherMicStatus">
+                    میکروفون خاموش
+                </span>
+
+                <span id="connectionStatus">
+                    آماده‌به‌کار
+                </span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/session-manager.js"></script>
+
+<script>
+    if (!window.SessionManager.requireRole(["teacher"])) {
+        throw new Error("Teacher access denied.");
+    }
+</script>
+
+<script src="js/classroom-teacher.js"></script>
+
+</body>
+</html>

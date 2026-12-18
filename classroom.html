@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کلاس‌های آنلاین | ClassR</title>
+    <link rel="stylesheet" href="css/panel.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">Class<span>R</span></div>
+
+        <nav>
+            <div class="nav-title">کلاس‌ها</div>
+            <a href="dashboard.html" class="nav-link">داشبورد</a>
+            <a href="classroom.html" class="nav-link active">کلاس‌های من</a>
+            <a href="files.html" class="nav-link">فایل‌ها</a>
+            <a href="notifications.html" class="nav-link">اعلان‌ها</a>
+
+            <div class="nav-title">حساب کاربری</div>
+            <a href="profile.html" class="nav-link">پروفایل</a>
+            <a href="settings.html" class="nav-link">تنظیمات</a>
+        </nav>
+
+        <button class="button danger" id="logoutButton">خروج</button>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <h1>کلاس‌های آنلاین</h1>
+            <div class="user-info" id="userInfo"></div>
+        </header>
+
+        <section class="welcome">
+            <h2>محیط آموزشی ClassR</h2>
+            <p>کلاس‌های خود را مشاهده کنید یا به یک کلاس بپیوندید.</p>
+        </section>
+
+        <section class="grid">
+
+            <div class="card" id="createSection">
+                <h3>ساخت کلاس جدید</h3>
+
+                <form id="createClassForm">
+                    <label>نام کلاس</label>
+                    <input class="input" name="name" required>
+
+                    <label>توضیحات کلاس</label>
+                    <textarea class="input" name="description"></textarea>
+
+                    <button class="button" type="submit">
+                        ایجاد کلاس
+                    </button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>پیوستن به کلاس</h3>
+
+                <form id="joinClassForm">
+                    <label>کد کلاس</label>
+                    <input class="input" name="code" required>
+
+                    <button class="button" type="submit">
+                        ورود به کلاس
+                    </button>
+                </form>
+            </div>
+
+        </section>
+
+        <h2 class="section-title">کلاس‌های من</h2>
+
+        <section class="grid" id="classList">
+            <div class="empty">در حال بارگذاری...</div>
+        </section>
+
+        <div class="footer">ClassR Virtual Classroom</div>
+
+    </main>
+</div>
+
+<script src="js/session-manager.js"></script>
+<script src="js/class-manager.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+
+    const user = SessionManager.currentUser();
+
+    if (!user) {
+        location.href = "login.html";
+        return;
+    }
+
+    document.getElementById("userInfo").textContent = user.username;
+
+    document.getElementById("logoutButton").onclick = () => {
+        SessionManager.logout();
+        location.href = "login.html";
+    };
+
+    const createSection = document.getElementById("createSection");
+
+    if (!["teacher", "manager", "owner"].includes(user.role)) {
+        createSection.classList.add("hidden");
+    }
+
+    const classList = document.getElementById("classList");
+
+    function showClasses(classes) {
+        classList.replaceChildren();
+
+        if (!classes || !classes.length) {
+            classList.textContent = "هنوز کلاسی ندارید.";
+            classList.className = "empty";
+            return;
+        }
+
+        classList.className = "grid";
+
+        classes.forEach(item => {
+            const card = document.createElement("div");
+            card.className = "card";
+
+            const title = document.createElement("h3");
+            title.textContent = item.name;
+
+            const description = document.createElement("p");
+            description.textContent = item.description || "بدون توضیحات";
+
+            const code = document.createElement("p");
+            code.textContent = "کد کلاس: " + item.code;
+
+            const button = document.createElement("button");
+            button.className = "button";
+            button.textContent = "باز کردن کلاس";
+
+            button.onclick = () => {
+                location.href = "classroom.html?class=" +
+                    encodeURIComponent(item.id);
+            };
+
+            card.append(title, description, code, button);
+            classList.appendChild(card);
+        });
+    }
+
+    async function refreshClasses() {
+        try {
+            const classes = await ClassManager.getMyClasses();
+            showClasses(classes);
+        } catch (error) {
+            classList.textContent = error.message;
+        }
+    }
+
+    document.getElementById("createClassForm")
+        .addEventListener("submit", async event => {
+
+            event.preventDefault();
+
+            try {
+                const form = event.target;
+
+                const created = await ClassManager.createClass(
+                    form.name.value.trim(),
+                    form.description.value.trim()
+                );
+
+                alert("کلاس ساخته شد. کد: " + created.code);
+
+                form.reset();
+                refreshClasses();
+
+            } catch (error) {
+                alert(error.message);
+            }
+        });
+
+    document.getElementById("joinClassForm")
+        .addEventListener("submit", async event => {
+
+            event.preventDefault();
+
+            try {
+                const code = event.target.code.value.trim();
+
+                await ClassManager.joinClass(code);
+
+                alert("عضویت با موفقیت انجام شد.");
+
+                event.target.reset();
+                refreshClasses();
+
+            } catch (error) {
+                alert(error.message);
+            }
+        });
+
+    await refreshClasses();
+
+});
+</script>
+
+</body>
+</html>

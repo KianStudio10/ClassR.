@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>گزارش‌ها | ClassR</title>
+    <link rel="stylesheet" href="css/panel.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="logo">Class<span>R</span></div>
+
+        <nav>
+            <div class="nav-title">گزارش‌ها</div>
+
+            <a href="dashboard.html" class="nav-link">داشبورد</a>
+            <a href="reports.html" class="nav-link active">گزارش فعالیت‌ها</a>
+            <a href="classroom.html" class="nav-link">کلاس‌ها</a>
+            <a href="notifications.html" class="nav-link">اعلان‌ها</a>
+
+            <div class="nav-title">حساب کاربری</div>
+
+            <a href="profile.html" class="nav-link">پروفایل</a>
+            <a href="settings.html" class="nav-link">تنظیمات</a>
+        </nav>
+
+        <button class="button danger" id="logoutButton">
+            خروج
+        </button>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <h1>گزارش فعالیت‌ها</h1>
+            <div class="user-info" id="userInfo"></div>
+        </header>
+
+        <section class="welcome">
+            <h2>مرکز گزارش ClassR</h2>
+            <p>
+                در این قسمت می‌توانید فعالیت‌های ثبت‌شده در مرورگر
+                را مشاهده و گزارش آن‌ها را دریافت کنید.
+            </p>
+        </section>
+
+        <h2 class="section-title">خلاصه فعالیت‌ها</h2>
+
+        <section class="grid">
+
+            <div class="card">
+                <h3>مجموع فعالیت‌ها</h3>
+                <div class="number" id="totalActivities">0</div>
+            </div>
+
+            <div class="card">
+                <h3>ورودها</h3>
+                <div class="number" id="loginCount">0</div>
+            </div>
+
+            <div class="card">
+                <h3>خروج‌ها</h3>
+                <div class="number" id="logoutCount">0</div>
+            </div>
+
+            <div class="card">
+                <h3>ثبت‌نام‌ها</h3>
+                <div class="number" id="registerCount">0</div>
+            </div>
+
+        </section>
+
+        <h2 class="section-title">عملیات گزارش</h2>
+
+        <section class="card">
+
+            <button class="button" id="refreshButton">
+                بروزرسانی گزارش
+            </button>
+
+            <button class="button secondary" id="exportButton">
+                دریافت فایل گزارش
+            </button>
+
+        </section>
+
+        <h2 class="section-title">جزئیات فعالیت‌ها</h2>
+
+        <section class="card">
+            <div id="activityList" class="empty">
+                در حال بارگذاری...
+            </div>
+        </section>
+
+        <div class="footer">
+            ClassR Reports System
+        </div>
+
+    </main>
+
+</div>
+
+<script src="js/session-manager.js"></script>
+<script src="js/activity-manager.js"></script>
+<script src="js/report-manager.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const user = SessionManager.currentUser();
+
+    if (!user) {
+        location.href = "login.html";
+        return;
+    }
+
+    if (!["teacher", "manager", "owner"].includes(user.role)) {
+        location.href = "dashboard.html";
+        return;
+    }
+
+    document.getElementById("userInfo").textContent =
+        user.username + " | " + user.role;
+
+    document.getElementById("logoutButton").onclick = () => {
+        SessionManager.logout();
+        location.href = "login.html";
+    };
+
+    const activityList = document.getElementById("activityList");
+
+    function createElement(tag, text) {
+        const element = document.createElement(tag);
+        element.textContent = text;
+        return element;
+    }
+
+    function loadReports() {
+
+        try {
+
+            const report = ReportManager.getSystemReport();
+            const summary = ReportManager.getActivitySummary();
+
+            document.getElementById("totalActivities").textContent =
+                report.totalActivities;
+
+            document.getElementById("loginCount").textContent =
+                summary.login || 0;
+
+            document.getElementById("logoutCount").textContent =
+                summary.logout || 0;
+
+            document.getElementById("registerCount").textContent =
+                summary.register || 0;
+
+            activityList.replaceChildren();
+
+            if (!report.activities.length) {
+                activityList.textContent =
+                    "هنوز فعالیتی ثبت نشده است.";
+                activityList.className = "empty";
+                return;
+            }
+
+            activityList.className = "";
+
+            report.activities.forEach(activity => {
+
+                const card = document.createElement("div");
+                card.className = "card";
+                card.style.marginBottom = "12px";
+
+                const type = createElement(
+                    "h3",
+                    activity.type || "فعالیت نامشخص"
+                );
+
+                const username = createElement(
+                    "p",
+                    "کاربر: " +
+                    (activity.username ||
+                    activity.data?.username ||
+                    "نامشخص")
+                );
+
+                const date = createElement(
+                    "p",
+                    "زمان: " +
+                    (activity.createdAt ||
+                    activity.timestamp ||
+                    "نامشخص")
+                );
+
+                card.append(type, username, date);
+                activityList.appendChild(card);
+
+            });
+
+        } catch (error) {
+            activityList.textContent = error.message;
+        }
+    }
+
+    document.getElementById("refreshButton")
+        .addEventListener("click", loadReports);
+
+    document.getElementById("exportButton")
+        .addEventListener("click", () => {
+
+            try {
+                ReportManager.exportReport();
+            } catch (error) {
+                alert(error.message);
+            }
+
+        });
+
+    loadReports();
+
+});
+</script>
+
+</body>
+</html>

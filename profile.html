@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پروفایل | ClassR</title>
+    <link rel="stylesheet" href="css/panel.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">Class<span>R</span></div>
+
+        <nav>
+            <div class="nav-title">حساب کاربری</div>
+            <a href="dashboard.html" class="nav-link">داشبورد</a>
+            <a href="profile.html" class="nav-link active">پروفایل</a>
+            <a href="notifications.html" class="nav-link">اعلان‌ها</a>
+            <a href="settings.html" class="nav-link">تنظیمات</a>
+        </nav>
+
+        <button class="button danger" id="logoutButton">خروج</button>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <h1>پروفایل من</h1>
+            <div class="user-info" id="username"></div>
+        </header>
+
+        <section class="welcome">
+            <h2>اطلاعات حساب کاربری</h2>
+            <p>اطلاعات پروفایل خود را مشاهده و ویرایش کنید.</p>
+        </section>
+
+        <div class="card">
+
+            <form id="profileForm">
+
+                <label>نام</label>
+                <input class="input" name="firstName" required>
+
+                <label>نام خانوادگی</label>
+                <input class="input" name="lastName" required>
+
+                <label>شماره تلفن</label>
+                <input class="input" name="phone" readonly>
+
+                <label>نام کاربری</label>
+                <input class="input" name="username" readonly>
+
+                <label>نقش کاربری</label>
+                <input class="input" name="role" readonly>
+
+                <button class="button" type="submit">
+                    ذخیره تغییرات
+                </button>
+
+            </form>
+
+            <p id="message" style="margin-top:20px;"></p>
+
+        </div>
+
+        <div class="footer">ClassR User Profile</div>
+
+    </main>
+</div>
+
+<script src="js/session-manager.js"></script>
+<script src="js/profile-manager.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+
+    const user = SessionManager.currentUser();
+
+    if (!user) {
+        location.href = "login.html";
+        return;
+    }
+
+    document.getElementById("username").textContent = user.username;
+
+    document.getElementById("logoutButton").onclick = () => {
+        SessionManager.logout();
+        location.href = "login.html";
+    };
+
+    const form = document.getElementById("profileForm");
+    const message = document.getElementById("message");
+
+    try {
+        const profile = await ProfileManager.getProfile();
+
+        form.firstName.value = profile.firstName || "";
+        form.lastName.value = profile.lastName || "";
+        form.phone.value = profile.phone || "";
+        form.username.value = profile.username || "";
+        form.role.value = profile.role || "";
+
+    } catch (error) {
+        message.textContent = error.message;
+    }
+
+    form.addEventListener("submit", async event => {
+
+        event.preventDefault();
+
+        try {
+            await ProfileManager.updateProfile({
+                firstName: form.firstName.value.trim(),
+                lastName: form.lastName.value.trim()
+            });
+
+            message.textContent = "پروفایل با موفقیت ذخیره شد.";
+
+        } catch (error) {
+            message.textContent = error.message;
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>

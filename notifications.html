@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اعلان‌ها | ClassR</title>
+    <link rel="stylesheet" href="css/panel.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">Class<span>R</span></div>
+
+        <nav>
+            <div class="nav-title">حساب کاربری</div>
+            <a href="dashboard.html" class="nav-link">داشبورد</a>
+            <a href="notifications.html" class="nav-link active">اعلان‌ها</a>
+            <a href="profile.html" class="nav-link">پروفایل</a>
+            <a href="settings.html" class="nav-link">تنظیمات</a>
+        </nav>
+
+        <button class="button danger" id="logoutButton">خروج</button>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <h1>اعلان‌های من</h1>
+            <div class="user-info" id="username"></div>
+        </header>
+
+        <section class="welcome">
+            <h2>مرکز اعلان‌های ClassR</h2>
+            <p>پیام‌ها و اطلاعیه‌های حساب خود را مشاهده کنید.</p>
+        </section>
+
+        <div class="card">
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="button" id="markAllButton">
+                    خواندن همه
+                </button>
+
+                <button class="button secondary" id="refreshButton">
+                    بروزرسانی
+                </button>
+            </div>
+
+            <h2 class="section-title">اعلان‌ها</h2>
+
+            <div id="notificationList" class="empty">
+                در حال بارگذاری...
+            </div>
+
+        </div>
+
+        <div class="footer">ClassR Notifications</div>
+
+    </main>
+</div>
+
+<script src="js/session-manager.js"></script>
+<script src="js/notification-manager.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const user = SessionManager.currentUser();
+
+    if (!user) {
+        location.href = "login.html";
+        return;
+    }
+
+    document.getElementById("username").textContent = user.username;
+
+    document.getElementById("logoutButton").onclick = () => {
+        SessionManager.logout();
+        location.href = "login.html";
+    };
+
+    const list = document.getElementById("notificationList");
+
+    function createButton(text, callback) {
+        const button = document.createElement("button");
+        button.className = "button secondary";
+        button.textContent = text;
+        button.onclick = callback;
+        return button;
+    }
+
+    function loadNotifications() {
+
+        try {
+            const notifications =
+                NotificationManager.getNotifications();
+
+            list.replaceChildren();
+
+            if (!notifications.length) {
+                list.textContent = "اعلان جدیدی ندارید.";
+                list.className = "empty";
+                return;
+            }
+
+            list.className = "";
+
+            notifications.forEach(item => {
+
+                const card = document.createElement("div");
+                card.className = "card";
+                card.style.marginTop = "15px";
+
+                const title = document.createElement("h3");
+                title.textContent = item.title || "اعلان جدید";
+
+                const body = document.createElement("p");
+                body.textContent = item.message || "";
+
+                const date = document.createElement("p");
+                date.textContent = item.createdAt || "";
+
+                card.append(title, body, date);
+
+                if (!item.read) {
+                    const readButton = createButton(
+                        "علامت‌گذاری به‌عنوان خوانده‌شده",
+                        () => {
+                            NotificationManager.markAsRead(item.id);
+                            loadNotifications();
+                        }
+                    );
+
+                    card.appendChild(readButton);
+                }
+
+                const deleteButton = createButton(
+                    "حذف اعلان",
+                    () => {
+                        NotificationManager.deleteNotification(item.id);
+                        loadNotifications();
+                    }
+                );
+
+                card.appendChild(deleteButton);
+                list.appendChild(card);
+
+            });
+
+        } catch (error) {
+            list.textContent = error.message;
+        }
+    }
+
+    document.getElementById("markAllButton").onclick = () => {
+        NotificationManager.markAllAsRead();
+        loadNotifications();
+    };
+
+    document.getElementById("refreshButton").onclick =
+        loadNotifications;
+
+    loadNotifications();
+
+});
+</script>
+
+</body>
+</html>

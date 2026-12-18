@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>داشبورد معلم | ClassR</title>
+
+    <link rel="stylesheet" href="css/dashboard-teacher.css">
+
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">C</div>
+                <div>
+                    <h2>ClassR</h2>
+                    <span>ClassRahat</span>
+                </div>
+            </div>
+
+            <div class="sidebar-profile">
+                <div class="profile-avatar" id="userAvatar">م</div>
+
+                <div class="profile-info">
+                    <strong id="userName">معلم</strong>
+                    <span id="userSubject">درس مشخص نشده</span>
+                </div>
+            </div>
+
+            <div class="menu-title">منوی اصلی</div>
+
+            <nav class="sidebar-menu">
+
+                <a href="#overview" class="nav-item active">
+                    <span class="nav-icon">⌂</span>
+                    <span>داشبورد</span>
+                </a>
+
+                <a href="#create-class" class="nav-item">
+                    <span class="nav-icon">＋</span>
+                    <span>ساخت کلاس</span>
+                </a>
+
+                <a href="#my-classes" class="nav-item">
+                    <span class="nav-icon">▦</span>
+                    <span>کلاس‌های من</span>
+                </a>
+
+                <a href="#account" class="nav-item">
+                    <span class="nav-icon">♙</span>
+                    <span>حساب کاربری</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-version">
+                    <span class="status-dot"></span>
+                    ClassR Teacher Panel
+                </div>
+
+                <button id="logoutBtn" class="logout-btn">
+                    <span>⇥</span>
+                    خروج از حساب
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="dashboard-main">
+
+            <!-- HEADER -->
+
+            <header class="topbar">
+
+                <div class="page-heading">
+                    <span class="eyebrow">TEACHER PANEL</span>
+                    <h1>داشبورد معلم</h1>
+                    <p>
+                        خوش آمدید،
+                        <strong id="welcomeName">معلم</strong>
+                        عزیز.
+                    </p>
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="online-status">
+                        <span class="status-dot"></span>
+                        حساب معلم
+                    </div>
+
+                    <div class="topbar-avatar" id="topAvatar">
+                        م
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- OVERVIEW -->
+
+            <section id="overview" class="section-block">
+
+                <div class="welcome-card">
+
+                    <div class="welcome-content">
+
+                        <span class="welcome-label">
+                            CLASSR TEACHER
+                        </span>
+
+                        <h2>
+                            فضای آموزشی خودت رو مدیریت کن.
+                        </h2>
+
+                        <p>
+                            کلاس جدید بساز، دانش‌آموزان خودت رو مدیریت کن
+                            و برای شروع آموزش آماده شو.
+                        </p>
+
+                        <a href="#create-class" class="primary-link">
+                            ساخت کلاس جدید
+                            <span>←</span>
+                        </a>
+
+                    </div>
+
+                    <div class="welcome-decoration">
+                        <div class="decoration-square square-one"></div>
+                        <div class="decoration-square square-two"></div>
+                        <div class="decoration-symbol">C</div>
+                    </div>
+
+                </div>
+
+
+                <!-- STATS -->
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+
+                        <div class="stat-top">
+                            <span class="stat-icon blue">▦</span>
+                            <span class="stat-label">کلاس‌های من</span>
+                        </div>
+
+                        <strong id="classCount">۰</strong>
+
+                        <span class="stat-description">
+                            تعداد کلاس‌های ساخته‌شده
+                        </span>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-top">
+                            <span class="stat-icon green">✓</span>
+                            <span class="stat-label">وضعیت حساب</span>
+                        </div>
+
+                        <strong class="status-text">فعال</strong>
+
+                        <span class="stat-description">
+                            حساب معلم شما فعال است
+                        </span>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-top">
+                            <span class="stat-icon gray">◷</span>
+                            <span class="stat-label">محیط آموزشی</span>
+                        </div>
+
+                        <strong class="stat-text">ClassR</strong>
+
+                        <span class="stat-description">
+                            سامانه مدیریت کلاس
+                        </span>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- CREATE CLASS -->
+
+            <section id="create-class" class="section-block">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-eyebrow">NEW CLASS</span>
+                        <h2>ساخت کلاس جدید</h2>
+                        <p>
+                            اطلاعات کلاس موردنظرت رو وارد کن.
+                        </p>
+                    </div>
+
+                    <span class="section-number">01</span>
+
+                </div>
+
+
+                <div class="create-layout">
+
+                    <div class="create-panel">
+
+                        <form id="createClassForm">
+
+                            <div class="form-group">
+
+                                <label for="newClassName">
+                                    نام کلاس
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="newClassName"
+                                    name="className"
+                                    placeholder="مثلاً کلاس ریاضی هفتم"
+                                    minlength="3"
+                                    maxlength="60"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="newClassSubject">
+                                    درس کلاس
+                                </label>
+
+                                <select
+                                    id="newClassSubject"
+                                    name="classSubject"
+                                    required
+                                >
+
+                                    <option value="">
+                                        انتخاب درس
+                                    </option>
+
+                                    <option value="ریاضی">ریاضی</option>
+                                    <option value="علوم">علوم</option>
+                                    <option value="تفکر و سبک زندگی">تفکر و سبک زندگی</option>
+                                    <option value="عربی">عربی</option>
+                                    <option value="فارسی">فارسی</option>
+                                    <option value="زبان">زبان</option>
+                                    <option value="ورزش">ورزش</option>
+                                    <option value="کار و فناوری">کار و فناوری</option>
+                                    <option value="نگارش">نگارش</option>
+                                    <option value="فرهنگ و هنر">فرهنگ و هنر</option>
+                                    <option value="پیام‌های آسمانی">پیام‌های آسمانی</option>
+                                    <option value="مطالعات">مطالعات</option>
+                                    <option value="قرآن">قرآن</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <button type="submit" class="create-button">
+
+                                <span>＋</span>
+                                ساخت کلاس
+
+                            </button>
+
+
+                            <p id="createMessage" class="form-message"></p>
+
+                        </form>
+
+                    </div>
+
+
+                    <div class="create-info">
+
+                        <div class="info-icon">i</div>
+
+                        <h3>درباره ساخت کلاس</h3>
+
+                        <p>
+                            پس از ساخت کلاس، یک کد اختصاصی برای آن ایجاد
+                            می‌شود.
+                        </p>
+
+                        <div class="info-line">
+                            <span>۱</span>
+                            <p>نام کلاس را انتخاب کن.</p>
+                        </div>
+
+                        <div class="info-line">
+                            <span>۲</span>
+                            <p>درس موردنظر را مشخص کن.</p>
+                        </div>
+
+                        <div class="info-line">
+                            <span>۳</span>
+                            <p>کلاس ساخته می‌شود و کد می‌گیرد.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- MY CLASSES -->
+
+            <section id="my-classes" class="section-block">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-eyebrow">MY CLASSROOMS</span>
+                        <h2>کلاس‌های من</h2>
+                        <p>
+                            کلاس‌هایی که ایجاد کرده‌ای در این قسمت نمایش داده می‌شوند.
+                        </p>
+                    </div>
+
+                    <span id="classBadge" class="class-badge">
+                        ۰ کلاس
+                    </span>
+
+                </div>
+
+
+                <div id="classList" class="class-list">
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">▦</div>
+
+                        <strong>در حال بارگذاری کلاس‌ها...</strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ACCOUNT -->
+
+            <section id="account" class="section-block">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-eyebrow">ACCOUNT</span>
+                        <h2>اطلاعات حساب کاربری</h2>
+                        <p>
+                            مشخصات حساب معلم شما.
+                        </p>
+                    </div>
+
+                    <span class="section-number">02</span>
+
+                </div>
+
+
+                <div class="account-panel">
+
+                    <div class="account-header">
+
+                        <div class="account-avatar" id="accountAvatar">
+                            م
+                        </div>
+
+                        <div>
+                            <h3 id="accountFullName">معلم</h3>
+                            <span>حساب کاربری معلم</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="account-details">
+
+                        <div class="account-item">
+
+                            <span>نام کاربری</span>
+
+                            <strong id="accountUsername">---</strong>
+
+                        </div>
+
+
+                        <div class="account-item">
+
+                            <span>نام و نام خانوادگی</span>
+
+                            <strong id="accountFullNameDisplay">---</strong>
+
+                        </div>
+
+
+                        <div class="account-item">
+
+                            <span>درس تخصصی</span>
+
+                            <strong id="accountSubject">---</strong>
+
+                        </div>
+
+
+                        <div class="account-item">
+
+                            <span>نوع حساب</span>
+
+                            <strong>معلم</strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="dashboard-footer">
+
+                <div>
+                    <strong>ClassR</strong>
+                    <span>سامانه کلاس آنلاین</span>
+                </div>
+
+                <p>
+                    ساخته شده توسط KIAN STUDIO
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- SCRIPTS -->
+
+    <script src="js/session-manager.js"></script>
+    <script src="js/dashboard-teacher.js"></script>
+
+</body>
+</html>

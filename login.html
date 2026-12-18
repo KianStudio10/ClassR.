@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود | ClassR</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+    <main class="auth-container">
+
+        <div class="auth-card">
+
+            <h1>ClassR</h1>
+            <p>به کلاس آنلاین خودت خوش آمدی.</p>
+
+            <h2>ورود به حساب کاربری</h2>
+
+            <form id="loginForm">
+
+                <label>نام کاربری</label>
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="نام کاربری"
+                    autocomplete="username"
+                    required
+                >
+
+                <label>رمز عبور</label>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="رمز عبور"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit">ورود</button>
+
+            </form>
+
+            <div id="message"></div>
+
+            <p>
+                حساب کاربری ندارید؟
+                <a href="register.html">ثبت‌نام کنید</a>
+            </p>
+
+            <a href="index.html">بازگشت به صفحه اصلی</a>
+
+        </div>
+
+    </main>
+
+    <script src="js/bath-manager.js"></script>
+    <script src="js/session-manager.js"></script>
+    <script src="js/activity-manager.js"></script>
+    <script src="js/validation-manager.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

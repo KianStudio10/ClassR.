@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ClassR | پنل ادمین</title>
+
+    <link rel="stylesheet" href="css/dashboards.css">
+</head>
+
+<body data-role="adkian">
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <div>
+                <h2>ClassR</h2>
+                <span>System Administration</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">مدیریت کل سامانه</div>
+
+        <nav class="navigation">
+
+            <a href="#overview" class="nav-item active">
+                <span class="nav-icon">⌂</span>
+                <span>داشبورد اصلی</span>
+            </a>
+
+            <a href="#users" class="nav-item">
+                <span class="nav-icon">♧</span>
+                <span>مدیریت کاربران</span>
+            </a>
+
+            <a href="#managers" class="nav-item">
+                <span class="nav-icon">♙</span>
+                <span>مدیریت مدیران</span>
+            </a>
+
+            <a href="#system" class="nav-item">
+                <span class="nav-icon">⚙</span>
+                <span>وضعیت سیستم</span>
+            </a>
+
+            <a href="#activity" class="nav-item">
+                <span class="nav-icon">▤</span>
+                <span>فعالیت‌های سامانه</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="#settings" class="nav-item">
+                <span class="nav-icon">⚙</span>
+                <span>تنظیمات ادمین</span>
+            </a>
+
+            <button class="logout-button" id="logoutBtn">
+                ↪ خروج از حساب
+            </button>
+
+        </div>
+
+        <div class="sidebar-footer">
+            ClassR Administration
+            <span>Administrator Access</span>
+        </div>
+
+    </aside>
+
+    <main class="main-content" id="overview">
+
+        <header class="topbar">
+
+            <div>
+                <div class="breadcrumb">مدیریت کل / داشبورد</div>
+                <h1>پنل ادمین</h1>
+            </div>
+
+            <div class="profile">
+
+                <div class="avatar" id="userAvatar">ک</div>
+
+                <div class="profile-info">
+                    <strong id="userName">کیان</strong>
+                    <span>مدیر کل سامانه</span>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Welcome -->
+
+        <section class="welcome-card admin-welcome">
+
+            <div class="welcome-content">
+
+                <span class="welcome-label">ClassR Administration</span>
+
+                <h2>
+                    خوش آمدید،
+                    <span id="welcomeName">ادمین</span>
+                </h2>
+
+                <p>
+                    شما به پنل مدیریت کل ClassR دسترسی دارید.
+                    از این بخش می‌توانید تمام بخش‌های سامانه را نظارت کنید.
+                </p>
+
+            </div>
+
+            <div class="welcome-decoration">
+
+                <div class="decoration-circle circle-one"></div>
+                <div class="decoration-circle circle-two"></div>
+
+                <div class="decoration-card">
+                    <span>ClassR</span>
+                    <strong>CONTROL<br>CENTER</strong>
+                    <small>Administrator</small>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Statistics -->
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>تمام کاربران</span>
+                    <div class="stat-icon blue">♧</div>
+                </div>
+                <strong id="totalUsers">۰</strong>
+                <small>حساب‌های ثبت‌شده</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>مدیران</span>
+                    <div class="stat-icon green">♙</div>
+                </div>
+                <strong id="totalManagers">۰</strong>
+                <small>حساب‌های مدیریتی</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>معلمان</span>
+                    <div class="stat-icon orange">♙</div>
+                </div>
+                <strong id="totalTeachers">۰</strong>
+                <small>حساب‌های معلم</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>وضعیت سیستم</span>
+                    <div class="stat-icon purple">✓</div>
+                </div>
+                <strong class="status-text">فعال</strong>
+                <small>وضعیت پنل</small>
+            </article>
+
+        </section>
+
+        <!-- Users -->
+
+        <section class="panel" id="users">
+
+            <div class="panel-header">
+                <div>
+                    <h3>مدیریت کاربران</h3>
+                    <p>نظارت بر حساب‌های تمام کاربران</p>
+                </div>
+            </div>
+
+            <div class="empty-state">
+                <div class="empty-icon">♧</div>
+                <strong>فهرست کاربران هنوز متصل نشده است</strong>
+                <p>
+                    پس از اتصال پایگاه داده مشترک،
+                    امکان مشاهده و مدیریت کاربران فراهم می‌شود.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Managers -->
+
+        <section class="panel" id="managers">
+
+            <div class="panel-header">
+                <div>
+                    <h3>مدیریت مدیران</h3>
+                    <p>مدیریت دسترسی مدیران سامانه</p>
+                </div>
+            </div>
+
+            <div class="empty-state compact">
+                <div class="empty-icon">♙</div>
+                <strong>فهرست مدیران در دسترس نیست</strong>
+                <p>اطلاعات مدیران پس از اتصال پایگاه داده نمایش داده می‌شود.</p>
+            </div>
+
+        </section>
+
+        <!-- System -->
+
+        <section class="panel" id="system">
+
+            <div class="panel-header">
+                <div>
+                    <h3>وضعیت سیستم</h3>
+                    <p>وضعیت کلی اجزای سامانه</p>
+                </div>
+            </div>
+
+            <div class="system-list">
+
+                <div class="system-item">
+                    <div>
+                        <strong>رابط کاربری</strong>
+                        <span>صفحات وب ClassR</span>
+                    </div>
+                    <span class="system-status">آماده</span>
+                </div>
+
+                <div class="system-item">
+                    <div>
+                        <strong>سیستم حساب کاربری</strong>
+                        <span>ثبت‌نام و ورود محلی</span>
+                    </div>
+                    <span class="system-status">محلی</span>
+                </div>
+
+                <div class="system-item">
+                    <div>
+                        <strong>پایگاه داده مشترک</strong>
+                        <span>ارتباط بین دستگاه‌ها</span>
+                    </div>
+                    <span class="system-status pending">متصل نشده</span>
+                </div>
+
+                <div class="system-item">
+                    <div>
+                        <strong>کلاس آنلاین</strong>
+                        <span>ارتباط زنده کاربران</span>
+                    </div>
+                    <span class="system-status pending">نیازمند تکمیل</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Activity -->
+
+        <section class="panel" id="activity">
+
+            <div class="panel-header">
+                <div>
+                    <h3>فعالیت‌های سامانه</h3>
+                    <p>رویدادها و فعالیت‌های کاربران</p>
+                </div>
+            </div>
+
+            <div class="empty-state compact">
+                <div class="empty-icon">▤</div>
+                <strong>فعالیتی برای نمایش وجود ندارد</strong>
+                <p>گزارش فعالیت‌ها بعد از اتصال سیستم ثبت رویداد نمایش داده می‌شود.</p>
+            </div>
+
+        </section>
+
+        <!-- Settings -->
+
+        <section class="panel" id="settings">
+
+            <div class="panel-header">
+                <div>
+                    <h3>اطلاعات حساب ادمین</h3>
+                    <p>مشخصات حساب مدیریت کل</p>
+                </div>
+            </div>
+
+            <div class="account-info">
+
+                <div>
+                    <span>نام کاربری</span>
+                    <strong id="accountUsername">---</strong>
+                </div>
+
+                <div>
+                    <span>نام و نام خانوادگی</span>
+                    <strong id="accountFullName">---</strong>
+                </div>
+
+                <div>
+                    <span>سطح دسترسی</span>
+                    <strong>مدیریت کل</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <span>ClassR</span>
+            <span>Administrator Control Panel</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="js/session-manager.js"></script>
+<script src="js/dashboards.js"></script>
+
+</body>
+</html>

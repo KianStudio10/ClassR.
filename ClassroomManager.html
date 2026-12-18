@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassR | کلاس مدیر</title>
+    <link rel="stylesheet" href="css/classroom-manager.css">
+</head>
+<body>
+
+<div class="app">
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <div>
+                <h1>ClassR</h1>
+                <span>کلاس آنلاین مدیر</span>
+            </div>
+        </div>
+
+        <div class="class-info">
+            <span class="live-dot"></span>
+            <span>کلاس فعال</span>
+            <span class="class-code">CR-2026</span>
+        </div>
+
+        <button class="leave-btn" id="leaveBtn">خروج از کلاس</button>
+    </header>
+
+    <main class="layout">
+
+        <aside class="sidebar">
+
+            <section class="panel people-panel">
+                <div class="panel-title">
+                    <h2>شرکت‌کنندگان</h2>
+                    <span id="peopleCount">۰</span>
+                </div>
+
+                <div id="peopleList" class="people-list">
+                    <div class="empty-state">هنوز کاربری وارد نشده است.</div>
+                </div>
+            </section>
+
+            <section class="panel requests-panel">
+                <div class="panel-title">
+                    <h2>درخواست‌ها</h2>
+                    <span id="requestCount">۰</span>
+                </div>
+
+                <div id="requestList" class="request-list">
+                    <div class="empty-state">درخواستی وجود ندارد.</div>
+                </div>
+            </section>
+
+            <section class="panel chat-panel" id="chatSection">
+                <div class="panel-title">
+                    <h2>گفت‌وگوی کلاس</h2>
+                    <button class="icon-btn" id="closeChatBtn" title="بستن چت">×</button>
+                </div>
+
+                <div id="messages" class="messages">
+                    <div class="system-message">به کلاس آنلاین ClassR خوش آمدید.</div>
+                </div>
+
+                <form id="messageForm" class="message-form">
+                    <input
+                        id="messageInput"
+                        type="text"
+                        placeholder="پیام خود را بنویسید..."
+                        autocomplete="off"
+                    >
+                    <button type="submit">ارسال</button>
+                </form>
+            </section>
+
+        </aside>
+
+        <section class="class-area">
+
+            <div class="stage">
+                <div class="stage-header">
+                    <div>
+                        <h2>فضای کلاس</h2>
+                        <p>محیط نمایش محتوای آموزشی</p>
+                    </div>
+
+                    <button id="shareScreenBtn" class="primary-btn">
+                        اشتراک‌گذاری صفحه
+                    </button>
+                </div>
+
+                <div class="presentation" id="presentation">
+                    <div class="presentation-content">
+                        <div class="presentation-icon">▣</div>
+                        <h2>صفحه کلاس</h2>
+                        <p>محتوای آموزشی کلاس در این قسمت نمایش داده می‌شود.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-section">
+
+                <div class="video-card teacher-video">
+                    <video id="teacherPreview" autoplay muted playsinline></video>
+
+                    <div id="teacherPlaceholder" class="video-placeholder">
+                        <div class="avatar">م</div>
+                        <span>تصویر مدیر</span>
+                    </div>
+
+                    <span class="video-name">شما (مدیر)</span>
+                    <span id="teacherCameraStatus" class="video-status">
+                        دوربین خاموش
+                    </span>
+                </div>
+
+                <div id="studentVideoList" class="student-video-list">
+                    <div class="video-placeholder student-placeholder">
+                        <div class="avatar">کاربران</div>
+                        <span>تصویر شرکت‌کنندگان</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="toolbar">
+                <button id="micBtn" class="tool-btn">
+                    🎙️ <span>میکروفون</span>
+                </button>
+
+                <button id="cameraBtn" class="tool-btn">
+                    📷 <span>دوربین</span>
+                </button>
+
+                <button id="chatBtn" class="tool-btn">
+                    💬 <span>گفت‌وگو</span>
+                </button>
+
+                <button id="fileBtn" class="tool-btn">
+                    📁 <span>انتخاب فایل</span>
+                </button>
+
+                <input type="file" id="fileInput" hidden>
+            </div>
+
+            <div class="status-bar">
+                <span id="teacherMicStatus">میکروفون خاموش</span>
+                <span id="connectionStatus">آماده‌به‌کار</span>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="js/classroom-manager.js"></script>
+</body>
+</html>

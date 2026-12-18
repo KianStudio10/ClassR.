@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ClassR | کلاس آنلاین</title>
+
+    <link rel="stylesheet" href="css/classroom.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- HEADER -->
+
+    <header class="topbar">
+
+        <div class="brand">
+            <div class="brand-logo">C</div>
+
+            <div>
+                <h2>ClassR</h2>
+                <span>محیط آموزش آنلاین</span>
+            </div>
+        </div>
+
+        <div class="room-title">
+            <h3>کلاس ریاضی - پایه نهم</h3>
+            <div class="live">
+                <i></i>
+                کلاس در حال برگزاری
+            </div>
+        </div>
+
+        <div class="top-actions">
+
+            <div class="room-code">
+                کد کلاس: <strong>CR-2048</strong>
+            </div>
+
+            <button class="top-icon" title="اعلان‌ها">
+                <i class="fa-regular fa-bell"></i>
+            </button>
+
+            <div class="user-avatar">K</div>
+
+        </div>
+
+    </header>
+
+
+    <!-- WORKSPACE -->
+
+    <main class="workspace">
+
+        <!-- MAIN STAGE -->
+
+        <section class="stage">
+
+            <div class="stage-header">
+
+                <div>
+                    <h2>محیط تدریس</h2>
+                    <p>خوش آمدید! کلاس شما در حال برگزاری است.</p>
+                </div>
+
+                <div class="connection">
+                    <i></i>
+                    اتصال برقرار است
+                </div>
+
+            </div>
+
+
+            <!-- PRESENTATION -->
+
+            <div class="presentation">
+
+                <div class="presentation-background">
+
+                    <div class="teacher-screen">
+
+                        <div class="teacher-avatar">
+                            م
+                        </div>
+
+                        <h3>محمد رضایی</h3>
+
+                        <p>دبیر ریاضی</p>
+
+                    </div>
+
+                    <div class="presentation-label">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        فضای تدریس معلم
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PARTICIPANT VIDEOS -->
+
+            <div class="video-strip">
+
+                <div class="mini-video">
+
+                    <div class="mini-avatar">م</div>
+
+                    <span>محمد رضایی</span>
+
+                    <i class="fa-solid fa-microphone"></i>
+
+                </div>
+
+                <div class="mini-video">
+
+                    <div class="mini-avatar">ک</div>
+
+                    <span>کیان</span>
+
+                    <i class="fa-solid fa-microphone"></i>
+
+                </div>
+
+                <div class="mini-video">
+
+                    <div class="mini-avatar">ع</div>
+
+                    <span>علی</span>
+
+                    <i class="fa-solid fa-microphone-slash"></i>
+
+                </div>
+
+                <div class="mini-video">
+
+                    <div class="mini-avatar">س</div>
+
+                    <span>سارا</span>
+
+                    <i class="fa-solid fa-microphone"></i>
+
+                </div>
+
+            </div>
+
+
+            <!-- TOOLBAR -->
+
+            <div class="toolbar">
+
+                <button class="tool-button" id="micBtn">
+
+                    <span>
+                        <i class="fa-solid fa-microphone"></i>
+                    </span>
+
+                    <small>میکروفون</small>
+
+                </button>
+
+
+                <button class="tool-button" id="cameraBtn">
+
+                    <span>
+                        <i class="fa-solid fa-video"></i>
+                    </span>
+
+                    <small>دوربین</small>
+
+                </button>
+
+
+                <button class="tool-button" id="shareBtn">
+
+                    <span>
+                        <i class="fa-solid fa-desktop"></i>
+                    </span>
+
+                    <small>اشتراک صفحه</small>
+
+                </button>
+
+
+                <button class="tool-button" id="boardBtn">
+
+                    <span>
+                        <i class="fa-solid fa-chalkboard"></i>
+                    </span>
+
+                    <small>تخته سفید</small>
+
+                </button>
+
+
+                <button class="tool-button" id="handBtn">
+
+                    <span>
+                        <i class="fa-solid fa-hand"></i>
+                    </span>
+
+                    <small>درخواست صحبت</small>
+
+                </button>
+
+
+                <button class="tool-button" id="fileBtn">
+
+                    <span>
+                        <i class="fa-solid fa-folder-open"></i>
+                    </span>
+
+                    <small>فایل‌ها</small>
+
+                </button>
+
+
+                <button class="tool-button leave" id="leaveBtn">
+
+                    <span>
+                        <i class="fa-solid fa-phone-slash"></i>
+                    </span>
+
+                    <small>خروج از کلاس</small>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT PANEL -->
+
+        <aside class="right-panel">
+
+            <!-- TABS -->
+
+            <div class="panel-tabs">
+
+                <button class="panel-tab active" data-panel="people">
+                    <i class="fa-solid fa-users"></i>
+                    افراد
+                </button>
+
+                <button class="panel-tab" data-panel="chat">
+                    <i class="fa-solid fa-comments"></i>
+                    گفت‌وگو
+                </button>
+
+                <button class="panel-tab" data-panel="files">
+                    <i class="fa-solid fa-folder"></i>
+                    فایل‌ها
+                </button>
+
+            </div>
+
+
+            <!-- PEOPLE -->
+
+            <div class="panel-content active" id="peoplePanel">
+
+                <div class="panel-heading">
+
+                    <h3>افراد حاضر در کلاس</h3>
+
+                    <span class="badge">۴ نفر</span>
+
+                </div>
+
+
+                <div class="person">
+
+                    <div class="person-avatar teacher">م</div>
+
+                    <div class="person-info">
+
+                        <strong>محمد رضایی</strong>
+
+                        <small>معلم کلاس</small>
+
+                    </div>
+
+                    <div class="person-status"></div>
+
+                </div>
+
+
+                <div class="person">
+
+                    <div class="person-avatar">ک</div>
+
+                    <div class="person-info">
+
+                        <strong>کیان</strong>
+
+                        <small>دانش‌آموز</small>
+
+                    </div>
+
+                    <div class="person-status"></div>
+
+                </div>
+
+
+                <div class="person">
+
+                    <div class="person-avatar">ع</div>
+
+                    <div class="person-info">
+
+                        <strong>علی</strong>
+
+                        <small>دانش‌آموز</small>
+
+                    </div>
+
+                    <div class="person-status"></div>
+
+                </div>
+
+
+                <div class="person">
+
+                    <div class="person-avatar">س</div>
+
+                    <div class="person-info">
+
+                        <strong>سارا</strong>
+
+                        <small>دانش‌آموز</small>
+
+                    </div>
+
+                    <div class="person-status"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CHAT -->
+
+            <div class="panel-content" id="chatPanel">
+
+                <div class="panel-heading">
+
+                    <h3>گفت‌وگوی کلاس</h3>
+
+                    <span class="badge">عمومی</span>
+
+                </div>
+
+
+                <div class="chat-panel">
+
+                    <div class="messages" id="messages">
+
+                        <div class="system-message">
+                            به کلاس ریاضی خوش آمدید.
+                        </div>
+
+                        <div class="chat-message">
+
+                            <strong>محمد رضایی</strong>
+
+                            سلام، کلاس را شروع می‌کنیم.
+
+                        </div>
+
+                        <div class="chat-message">
+
+                            <strong>کیان</strong>
+
+                            سلام استاد.
+
+                        </div>
+
+                    </div>
+
+
+                    <form class="message-form" id="messageForm">
+
+                        <input
+                            type="text"
+                            id="messageInput"
+                            placeholder="پیام خود را بنویسید..."
+                            autocomplete="off"
+                        >
+
+                        <button type="submit" title="ارسال پیام">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <!-- FILES -->
+
+            <div class="panel-content" id="filesPanel">
+
+                <div class="panel-heading">
+
+                    <h3>فایل‌های کلاس</h3>
+
+                    <span class="badge">۰ فایل</span>
+
+                </div>
+
+
+                <div class="empty-state">
+
+                    <span>
+                        <i class="fa-regular fa-folder-open"></i>
+                    </span>
+
+                    <strong>هنوز فایلی ارسال نشده است.</strong>
+
+                    <small>
+                        فایل‌های آموزشی و جزوه‌های معلم
+                        در این قسمت نمایش داده می‌شوند.
+                    </small>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </main>
+
+</div>
+
+
+<script src="js/classroom.js"></script>
+
+</body>
+</html>

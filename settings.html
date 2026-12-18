@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تنظیمات | ClassR</title>
+    <link rel="stylesheet" href="css/panel.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">Class<span>R</span></div>
+
+        <nav>
+            <div class="nav-title">حساب کاربری</div>
+            <a href="dashboard.html" class="nav-link">داشبورد</a>
+            <a href="profile.html" class="nav-link">پروفایل</a>
+            <a href="notifications.html" class="nav-link">اعلان‌ها</a>
+            <a href="settings.html" class="nav-link active">تنظیمات</a>
+        </nav>
+
+        <button class="button danger" id="logoutButton">خروج</button>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <h1>تنظیمات حساب</h1>
+            <div class="user-info" id="username"></div>
+        </header>
+
+        <section class="welcome">
+            <h2>تنظیمات ClassR</h2>
+            <p>شخصی‌سازی محیط کاربری و مدیریت ترجیحات حساب.</p>
+        </section>
+
+        <form id="settingsForm">
+
+            <section class="card">
+                <h3>تنظیمات عمومی</h3>
+
+                <label>زبان</label>
+                <select class="input" name="language">
+                    <option value="fa">فارسی</option>
+                    <option value="en">English</option>
+                </select>
+
+                <label>پوسته</label>
+                <select class="input" name="theme">
+                    <option value="dark">تیره</option>
+                    <option value="light">روشن</option>
+                </select>
+            </section>
+
+            <section class="card" style="margin-top:20px;">
+                <h3>اعلان‌ها</h3>
+
+                <label>
+                    <input type="checkbox" name="notificationsEnabled">
+                    فعال بودن اعلان‌ها
+                </label>
+
+                <br><br>
+
+                <label>
+                    <input type="checkbox" name="sound">
+                    صدای اعلان‌ها
+                </label>
+
+                <br><br>
+
+                <label>
+                    <input type="checkbox" name="messages">
+                    اعلان پیام‌ها
+                </label>
+
+                <br><br>
+
+                <label>
+                    <input type="checkbox" name="classroom">
+                    اعلان‌های کلاس
+                </label>
+            </section>
+
+            <section class="card" style="margin-top:20px;">
+                <h3>حریم خصوصی</h3>
+
+                <label>
+                    <input type="checkbox" name="onlineStatus">
+                    نمایش وضعیت آنلاین
+                </label>
+
+                <br><br>
+
+                <label>
+                    <input type="checkbox" name="privateMessages">
+                    اجازه دریافت پیام خصوصی
+                </label>
+            </section>
+
+            <section class="card" style="margin-top:20px;">
+                <h3>دسترس‌پذیری</h3>
+
+                <label>
+                    <input type="checkbox" name="animations">
+                    فعال بودن انیمیشن‌ها
+                </label>
+
+                <br><br>
+
+                <label>
+                    <input type="checkbox" name="compactMode">
+                    حالت فشرده
+                </label>
+            </section>
+
+            <br>
+
+            <button type="submit" class="button">
+                ذخیره تنظیمات
+            </button>
+
+            <button type="button" class="button danger" id="resetButton">
+                بازنشانی تنظیمات
+            </button>
+
+            <p id="message"></p>
+
+        </form>
+
+        <div class="footer">ClassR Account Settings</div>
+
+    </main>
+</div>
+
+<script src="js/session-manager.js"></script>
+<script src="js/settings-manager.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const user = SessionManager.currentUser();
+
+    if (!user) {
+        location.href = "login.html";
+        return;
+    }
+
+    document.getElementById("username").textContent = user.username;
+
+    document.getElementById("logoutButton").onclick = () => {
+        SessionManager.logout();
+        location.href = "login.html";
+    };
+
+    const form = document.getElementById("settingsForm");
+    const message = document.getElementById("message");
+
+    function loadSettings() {
+
+        const settings = SettingsManager.getSettings();
+
+        form.language.value = settings.language;
+        form.theme.value = settings.theme;
+
+        form.notificationsEnabled.checked =
+            settings.notifications.enabled;
+
+        form.sound.checked = settings.notifications.sound;
+        form.messages.checked = settings.notifications.messages;
+        form.classroom.checked = settings.notifications.classroom;
+
+        form.onlineStatus.checked =
+            settings.privacy.showOnlineStatus;
+
+        form.privateMessages.checked =
+            settings.privacy.allowPrivateMessages;
+
+        form.animations.checked =
+            settings.accessibility.animations;
+
+        form.compactMode.checked =
+            settings.accessibility.compactMode;
+    }
+
+    form.addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        try {
+
+            SettingsManager.updateMultiple({
+
+                notifications: {
+                    enabled: form.notificationsEnabled.checked,
+                    sound: form.sound.checked,
+                    messages: form.messages.checked,
+                    classroom: form.classroom.checked
+                },
+
+                privacy: {
+                    showOnlineStatus: form.onlineStatus.checked,
+                    allowPrivateMessages: form.privateMessages.checked
+                },
+
+                accessibility: {
+                    animations: form.animations.checked,
+                    compactMode: form.compactMode.checked
+                }
+
+            });
+
+            SettingsManager.updateMultiple({
+                language: {},
+                theme: {}
+            });
+
+            const settings = SettingsManager.getSettings();
+
+            settings.language = form.language.value;
+            settings.theme = form.theme.value;
+
+            const userSettings = JSON.parse(
+                localStorage.getItem("classr_settings") || "{}"
+            );
+
+            userSettings[user.id] = settings;
+
+            localStorage.setItem(
+                "classr_settings",
+                JSON.stringify(userSettings)
+            );
+
+            message.textContent = "تنظیمات ذخیره شدند.";
+
+        } catch (error) {
+            message.textContent = error.message;
+        }
+
+    });
+
+    document.getElementById("resetButton").onclick = () => {
+
+        if (!confirm("تنظیمات به حالت اولیه بازگردند؟")) {
+            return;
+        }
+
+        SettingsManager.resetSettings();
+        loadSettings();
+
+        message.textContent = "تنظیمات بازنشانی شدند.";
+    };
+
+    loadSettings();
+
+});
+</script>
+
+</body>
+</html>

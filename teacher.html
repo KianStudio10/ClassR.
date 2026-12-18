@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل معلم | ClassR</title>
+    <link rel="stylesheet" href="css/panel.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="logo">Class<span>R</span></div>
+
+        <nav>
+
+            <div class="nav-title">معلم</div>
+
+            <a href="teacher.html" class="nav-link active">داشبورد</a>
+            <a href="classroom.html" class="nav-link">مدیریت کلاس‌ها</a>
+            <a href="files.html" class="nav-link">مدیریت فایل‌ها</a>
+            <a href="reports.html" class="nav-link">گزارش‌ها</a>
+            <a href="notifications.html" class="nav-link">اعلان‌ها</a>
+
+            <div class="nav-title">حساب کاربری</div>
+
+            <a href="profile.html" class="nav-link">پروفایل</a>
+            <a href="settings.html" class="nav-link">تنظیمات</a>
+
+        </nav>
+
+        <button class="button danger" id="logoutButton">خروج</button>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <h1>پنل معلم</h1>
+            <div class="user-info" id="userInfo"></div>
+        </header>
+
+        <section class="welcome">
+            <h2 id="welcomeTitle">پنل آموزشی معلم</h2>
+            <p>کلاس‌های آموزشی خود را مدیریت کنید و با دانش‌آموزان ارتباط داشته باشید.</p>
+        </section>
+
+        <h2 class="section-title">مدیریت آموزشی</h2>
+
+        <section class="grid">
+
+            <a href="classroom.html" class="card">
+                <h3>کلاس‌های من</h3>
+                <p>ساخت و مدیریت کلاس‌های آموزشی</p>
+            </a>
+
+            <a href="files.html" class="card">
+                <h3>مدیریت فایل‌ها</h3>
+                <p>مدیریت فایل‌های آموزشی کلاس‌ها</p>
+            </a>
+
+            <a href="reports.html" class="card">
+                <h3>گزارش فعالیت‌ها</h3>
+                <p>مشاهده گزارش‌های مربوط به فعالیت‌ها</p>
+            </a>
+
+            <a href="notifications.html" class="card">
+                <h3>اعلان‌ها</h3>
+                <p>ارسال و مشاهده اطلاعیه‌ها</p>
+            </a>
+
+        </section>
+
+        <div class="footer">
+            ClassR Teacher Panel
+        </div>
+
+    </main>
+
+</div>
+
+<script src="js/session-manager.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+        const user = SessionManager.currentUser();
+
+        if (!user) {
+            location.href = "login.html";
+            return;
+        }
+
+        if (user.role !== "teacher") {
+            location.href = "dashboard.html";
+            return;
+        }
+
+        document.getElementById("userInfo").textContent =
+            user.username;
+
+        document.getElementById("welcomeTitle").textContent =
+            "خوش آمدید، " + (user.firstName || user.username);
+
+        document.getElementById("logoutButton")
+            .addEventListener("click", () => {
+                SessionManager.logout();
+                location.href = "login.html";
+            });
+
+    });
+</script>
+
+</body>
+</html>

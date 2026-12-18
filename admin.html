@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدیریت کل سیستم | ClassR</title>
+    <link rel="stylesheet" href="css/panel.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">Class<span>R</span></div>
+
+        <nav>
+            <div class="nav-title">مدیریت مرکزی</div>
+            <a href="admin.html" class="nav-link active">داشبورد مدیریت</a>
+            <a href="manager.html" class="nav-link">پنل مدیریت</a>
+            <a href="reports.html" class="nav-link">گزارش‌ها</a>
+            <a href="notifications.html" class="nav-link">اعلان‌ها</a>
+
+            <div class="nav-title">حساب کاربری</div>
+            <a href="profile.html" class="nav-link">پروفایل</a>
+            <a href="settings.html" class="nav-link">تنظیمات</a>
+        </nav>
+
+        <button class="button danger" id="logoutButton">خروج</button>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <h1>مدیریت کل سیستم</h1>
+            <div class="user-info" id="userInfo"></div>
+        </header>
+
+        <section class="welcome">
+            <h2>مدیریت مرکزی ClassR</h2>
+            <p>مدیریت کاربران و بررسی وضعیت سیستم.</p>
+        </section>
+
+        <h2 class="section-title">آمار کاربران</h2>
+
+        <section class="grid">
+            <div class="card">
+                <h3>کل کاربران</h3>
+                <div class="number" id="totalUsers">0</div>
+            </div>
+
+            <div class="card">
+                <h3>دانش‌آموزان</h3>
+                <div class="number" id="students">0</div>
+            </div>
+
+            <div class="card">
+                <h3>معلمان</h3>
+                <div class="number" id="teachers">0</div>
+            </div>
+
+            <div class="card">
+                <h3>مدیران</h3>
+                <div class="number" id="managers">0</div>
+            </div>
+        </section>
+
+        <h2 class="section-title">کاربران سیستم</h2>
+
+        <div class="card">
+            <div id="userList" class="empty">در حال بارگذاری...</div>
+        </div>
+
+        <div class="footer">ClassR Administration System</div>
+
+    </main>
+</div>
+
+<script src="js/session-manager.js"></script>
+<script src="js/bath-manager.js"></script>
+<script src="js/admin-manager.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+
+    const user = SessionManager.currentUser();
+
+    if (!user) {
+        location.href = "login.html";
+        return;
+    }
+
+    if (user.role !== "owner") {
+        location.href = "dashboard.html";
+        return;
+    }
+
+    document.getElementById("userInfo").textContent = user.username;
+
+    document.getElementById("logoutButton").onclick = () => {
+        SessionManager.logout();
+        location.href = "login.html";
+    };
+
+    const list = document.getElementById("userList");
+
+    try {
+        const stats = await AdminManager.getUserCount();
+        const users = await AdminManager.getAllUsers();
+
+        document.getElementById("totalUsers").textContent = stats.total;
+        document.getElementById("students").textContent = stats.students;
+        document.getElementById("teachers").textContent = stats.teachers;
+        document.getElementById("managers").textContent = stats.managers;
+
+        list.replaceChildren();
+
+        if (!users.length) {
+            list.textContent = "هنوز کاربری ثبت نشده است.";
+            return;
+        }
+
+        users.forEach(account => {
+            const row = document.createElement("div");
+            row.style.cssText = "padding:15px;border-bottom:1px solid #292f38;";
+
+            const title = document.createElement("strong");
+            title.textContent =
+                account.firstName + " " + account.lastName;
+
+            const details = document.createElement("p");
+            details.textContent =
+                "نام کاربری: " + account.username +
+                " | نقش: " + account.role +
+                " | وضعیت: " + account.status;
+
+            row.append(title, details);
+            list.appendChild(row);
+        });
+
+    } catch (error) {
+        list.textContent = error.message;
+    }
+
+});
+</script>
+
+</body>
+</html>

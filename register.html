@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ثبت‌نام | ClassR</title>
+
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+    <main class="auth-container">
+
+        <div class="auth-card">
+
+            <h1>ClassR</h1>
+            <p>ساخت حساب کاربری جدید</p>
+
+            <h2>ثبت‌نام</h2>
+
+            <form id="registerForm">
+
+                <!-- First Name -->
+                <label for="firstName">نام</label>
+                <input
+                    type="text"
+                    id="firstName"
+                    name="firstName"
+                    placeholder="نام"
+                    autocomplete="given-name"
+                    required
+                >
+
+                <!-- Last Name -->
+                <label for="lastName">نام خانوادگی</label>
+                <input
+                    type="text"
+                    id="lastName"
+                    name="lastName"
+                    placeholder="نام خانوادگی"
+                    autocomplete="family-name"
+                    required
+                >
+
+                <!-- Phone -->
+                <label for="phone">شماره تلفن</label>
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="شماره تلفن"
+                    autocomplete="tel"
+                    required
+                >
+
+                <!-- Username -->
+                <label for="username">نام کاربری</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="نام کاربری دلخواه"
+                    autocomplete="username"
+                    required
+                >
+
+                <!-- Password -->
+                <label for="password">رمز عبور</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="حداقل ۸ کاراکتر"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <!-- Role Selection -->
+                <label>نوع حساب</label>
+
+                <div class="role-selection">
+
+                    <button
+                        type="button"
+                        class="role active"
+                        data-role="student"
+                        aria-pressed="true"
+                    >
+                        دانش‌آموز
+                    </button>
+
+                    <button
+                        type="button"
+                        class="role"
+                        data-role="teacher"
+                        aria-pressed="false"
+                    >
+                        معلم
+                    </button>
+
+                    <button
+                        type="button"
+                        class="role"
+                        data-role="manager"
+                        aria-pressed="false"
+                    >
+                        مدیر
+                    </button>
+
+                </div>
+
+                <!-- Invitation Code -->
+                <div class="invite-field hidden">
+
+                    <label for="inviteCode">کد دعوت</label>
+
+                    <input
+                        type="text"
+                        id="inviteCode"
+                        name="inviteCode"
+                        placeholder="کد دعوت را وارد کنید"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" id="registerSubmit">
+                    ایجاد حساب
+                </button>
+
+            </form>
+
+            <!-- Messages -->
+            <div id="message" role="status" aria-live="polite"></div>
+
+            <p>
+                قبلاً ثبت‌نام کرده‌اید؟
+                <a href="login.html">وارد شوید</a>
+            </p>
+
+            <a href="index.html">بازگشت به صفحه اصلی</a>
+
+        </div>
+
+    </main>
+
+<script src="js/bath-manager.js"></script>
+<script src="js/session-manager.js"></script>
+<script src="js/activity-manager.js"></script>
+<script src="js/validation-manager.js"></script>
+<script src="js/invitation-manager.js"></script>
+<script src="js/account-manager.js"></script>
+<script src="js/role-selector.js"></script>
+<script src="js/auth.js"></script>
+
+</body>
+</html>

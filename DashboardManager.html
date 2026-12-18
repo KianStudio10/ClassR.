@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ClassR | داشبورد مدیر</title>
+
+    <link rel="stylesheet" href="css/dashboards.css">
+</head>
+
+<body data-role="manager">
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <div>
+                <h2>ClassR</h2>
+                <span>آموزش هوشمند</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">مدیریت سامانه</div>
+
+        <nav class="navigation">
+
+            <a href="#overview" class="nav-item active">
+                <span class="nav-icon">⌂</span>
+                <span>داشبورد</span>
+            </a>
+
+            <a href="#classes" class="nav-item">
+                <span class="nav-icon">▦</span>
+                <span>مدیریت کلاس‌ها</span>
+            </a>
+
+            <a href="#teachers" class="nav-item">
+                <span class="nav-icon">♙</span>
+                <span>مدیریت معلمان</span>
+            </a>
+
+            <a href="#students" class="nav-item">
+                <span class="nav-icon">♧</span>
+                <span>مدیریت دانش‌آموزان</span>
+            </a>
+
+            <a href="#reports" class="nav-item">
+                <span class="nav-icon">▤</span>
+                <span>گزارش‌ها</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="#settings" class="nav-item">
+                <span class="nav-icon">⚙</span>
+                <span>تنظیمات</span>
+            </a>
+
+            <button class="logout-button" id="logoutBtn">
+                ↪ خروج از حساب
+            </button>
+
+        </div>
+
+        <div class="sidebar-footer">
+            ClassR Manager Panel
+            <span>Version 1.0</span>
+        </div>
+
+    </aside>
+
+    <main class="main-content" id="overview">
+
+        <header class="topbar">
+
+            <div>
+                <div class="breadcrumb">پنل مدیریت / داشبورد</div>
+                <h1>داشبورد مدیر</h1>
+            </div>
+
+            <div class="profile">
+
+                <div class="avatar" id="userAvatar">م</div>
+
+                <div class="profile-info">
+                    <strong id="userName">مدیر</strong>
+                    <span>مدیریت ClassR</span>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Welcome -->
+
+        <section class="welcome-card">
+
+            <div class="welcome-content">
+
+                <span class="welcome-label">مدیریت ClassR</span>
+
+                <h2>
+                    خوش آمدید،
+                    <span id="welcomeName">مدیر</span>
+                </h2>
+
+                <p>
+                    از این پنل می‌توانید وضعیت کلاس‌ها،
+                    معلمان و دانش‌آموزان را بررسی و مدیریت کنید.
+                </p>
+
+            </div>
+
+            <div class="welcome-decoration">
+
+                <div class="decoration-circle circle-one"></div>
+                <div class="decoration-circle circle-two"></div>
+
+                <div class="decoration-card">
+                    <span>ClassR</span>
+                    <strong>MANAGE<br>BETTER</strong>
+                    <small>Manager Workspace</small>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Statistics -->
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>کلاس‌ها</span>
+                    <div class="stat-icon blue">▦</div>
+                </div>
+                <strong id="classCount">۰</strong>
+                <small>کلاس‌های ثبت‌شده</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>معلمان</span>
+                    <div class="stat-icon green">♙</div>
+                </div>
+                <strong id="teacherCount">۰</strong>
+                <small>حساب‌های معلم</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>دانش‌آموزان</span>
+                    <div class="stat-icon orange">♧</div>
+                </div>
+                <strong id="studentCount">۰</strong>
+                <small>حساب‌های دانش‌آموز</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>وضعیت سامانه</span>
+                    <div class="stat-icon purple">✓</div>
+                </div>
+                <strong class="status-text">فعال</strong>
+                <small>وضعیت پنل مدیریت</small>
+            </article>
+
+        </section>
+
+        <!-- Classes -->
+
+        <section class="panel" id="classes">
+
+            <div class="panel-header">
+                <div>
+                    <h3>مدیریت کلاس‌ها</h3>
+                    <p>بررسی کلاس‌های ایجادشده در سامانه</p>
+                </div>
+            </div>
+
+            <div class="empty-state">
+                <div class="empty-icon">▦</div>
+                <strong>اطلاعات کلاس‌ها در دسترس نیست</strong>
+                <p>
+                    برای نمایش کلاس‌های تمام معلمان،
+                    به پایگاه داده مشترک نیاز داریم.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Teachers -->
+
+        <section class="panel" id="teachers">
+
+            <div class="panel-header">
+                <div>
+                    <h3>مدیریت معلمان</h3>
+                    <p>بررسی حساب‌های معلمان</p>
+                </div>
+            </div>
+
+            <div class="empty-state compact">
+                <div class="empty-icon">♙</div>
+                <strong>اطلاعات معلمان هنوز متصل نشده است</strong>
+                <p>پس از اتصال پایگاه داده، فهرست معلمان نمایش داده می‌شود.</p>
+            </div>
+
+        </section>
+
+        <!-- Students -->
+
+        <section class="panel" id="students">
+
+            <div class="panel-header">
+                <div>
+                    <h3>مدیریت دانش‌آموزان</h3>
+                    <p>بررسی حساب‌های دانش‌آموزی</p>
+                </div>
+            </div>
+
+            <div class="empty-state compact">
+                <div class="empty-icon">♧</div>
+                <strong>اطلاعات دانش‌آموزان هنوز متصل نشده است</strong>
+                <p>فهرست دانش‌آموزان پس از اتصال پایگاه داده نمایش داده می‌شود.</p>
+            </div>
+
+        </section>
+
+        <!-- Reports -->
+
+        <section class="panel" id="reports">
+
+            <div class="panel-header">
+                <div>
+                    <h3>گزارش‌ها</h3>
+                    <p>گزارش عملکرد بخش‌های سامانه</p>
+                </div>
+            </div>
+
+            <div class="empty-state compact">
+                <div class="empty-icon">▤</div>
+                <strong>گزارشی ثبت نشده است</strong>
+                <p>گزارش‌های مدیریتی در مراحل بعدی اضافه می‌شوند.</p>
+            </div>
+
+        </section>
+
+        <!-- Settings -->
+
+        <section class="panel" id="settings">
+
+            <div class="panel-header">
+                <div>
+                    <h3>اطلاعات حساب</h3>
+                    <p>مشخصات مدیر</p>
+                </div>
+            </div>
+
+            <div class="account-info">
+
+                <div>
+                    <span>نام کاربری</span>
+                    <strong id="accountUsername">---</strong>
+                </div>
+
+                <div>
+                    <span>نام و نام خانوادگی</span>
+                    <strong id="accountFullName">---</strong>
+                </div>
+
+                <div>
+                    <span>نقش حساب</span>
+                    <strong>مدیر</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <span>ClassR</span>
+            <span>ساخته شده برای آموزش بهتر</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="js/session-manager.js"></script>
+<script src="js/dashboards.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090B0F">
+    <title>امکانات و کاربران | ClassR</title>
+    <style>
+        :root {
+            --bg: #090B0F;
+            --surface: #11151C;
+            --card: #151A22;
+            --secondary: #1D232B;
+            --text: #F7F9FC;
+            --muted: #A6ADB7;
+            --border: #292F38;
+            --accent: #76A7FF;
+            --accent-dark: #4F83E8;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            color: var(--text);
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(79,131,232,.13), transparent 38%),
+                var(--bg);
+            font-family: Tahoma, Arial, sans-serif;
+            line-height: 1.9;
+        }
+        a { color: inherit; text-decoration: none; }
+        .navbar {
+            width: min(1160px, calc(100% - 40px));
+            margin: 22px auto 0;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: rgba(17,21,28,.88);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            position: sticky;
+            top: 12px;
+            z-index: 10;
+            backdrop-filter: blur(16px);
+        }
+        .logo { font-size: 25px; font-weight: 900; direction: ltr; }
+        .logo span { color: var(--accent); }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 22px; color: var(--muted); font-size: 13px; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+        .nav-actions { display: flex; gap: 9px; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 9px 17px; border-radius: 10px; font-size: 13px;
+            font-weight: 700; transition: .2s ease; border: 1px solid transparent;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary { background: var(--accent-dark); color: white; }
+        .btn-outline { border-color: var(--border); background: var(--secondary); }
+        .btn-outline:hover { border-color: var(--accent); }
+        main { width: min(1120px, calc(100% - 40px)); margin: auto; }
+        .hero { text-align: center; padding: 92px 15px 65px; }
+        .eyebrow {
+            display: inline-block; padding: 5px 14px; border: 1px solid rgba(118,167,255,.3);
+            border-radius: 100px; color: var(--accent); background: rgba(118,167,255,.08);
+            font-size: 11px; letter-spacing: 1px; direction: ltr;
+        }
+        h1 { font-size: clamp(35px, 6vw, 57px); line-height: 1.35; margin: 18px 0 8px; }
+        h1 span { color: var(--accent); }
+        .hero p { color: var(--muted); max-width: 650px; margin: 12px auto 25px; font-size: 15px; }
+        .hero-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        section { padding: 48px 0; scroll-margin-top: 105px; }
+        .section-heading { text-align: center; margin-bottom: 30px; }
+        .section-label { color: var(--accent); direction: ltr; font-size: 11px; letter-spacing: 1.5px; font-weight: 800; }
+        h2 { font-size: clamp(25px, 4vw, 34px); margin: 5px 0 4px; }
+        .section-heading p { color: var(--muted); margin: 0; font-size: 14px; }
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .card {
+            padding: 24px; background: linear-gradient(145deg, rgba(21,26,34,.98), rgba(17,21,28,.98));
+            border: 1px solid var(--border); border-radius: 17px;
+            transition: transform .2s ease, border-color .2s ease;
+        }
+        .card:hover { transform: translateY(-4px); border-color: rgba(118,167,255,.55); }
+        .icon {
+            width: 48px; height: 48px; display: grid; place-items: center;
+            border-radius: 14px; background: rgba(118,167,255,.1); font-size: 23px;
+            margin-bottom: 13px;
+        }
+        .card h3 { margin: 0 0 7px; font-size: 17px; }
+        .card p { color: var(--muted); margin: 0; font-size: 13px; }
+        .role-card { padding: 25px; }
+        .role-top { display: flex; align-items: center; gap: 13px; margin-bottom: 12px; }
+        .role-top .icon { margin: 0; flex: 0 0 48px; }
+        .role-top h3 { margin: 0; }
+        .role-card ul { margin: 12px 0 0; padding: 0 19px 0 0; color: var(--muted); font-size: 13px; }
+        .role-card li { padding: 3px 0; }
+        .note {
+            margin-top: 20px; padding: 15px 18px; border-radius: 13px;
+            border: 1px solid rgba(118,167,255,.22); background: rgba(118,167,255,.06);
+            color: var(--muted); font-size: 12px;
+        }
+        .cta {
+            text-align: center; margin: 38px 0 65px; padding: 38px 20px;
+            border: 1px solid var(--border); border-radius: 20px;
+            background: linear-gradient(130deg, rgba(79,131,232,.14), rgba(21,26,34,.85));
+        }
+        .cta p { color: var(--muted); margin: 5px 0 20px; font-size: 14px; }
+        footer { border-top: 1px solid var(--border); color: var(--muted); text-align: center; padding: 25px 15px; font-size: 12px; }
+        @media (max-width: 800px) {
+            .navbar { flex-wrap: wrap; justify-content: center; }
+            .nav-links { order: 3; width: 100%; justify-content: center; gap: 14px; }
+            .grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 560px) {
+            .navbar { width: calc(100% - 22px); padding: 12px; }
+            .nav-links { font-size: 12px; gap: 10px; }
+            .nav-actions { margin-right: auto; }
+            main { width: calc(100% - 28px); }
+            .hero { padding-top: 65px; }
+            .grid { grid-template-columns: 1fr; }
+            .card { padding: 20px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+        }
+    </style>
+</head>
+<body>
+<header class="navbar">
+    <a href="index.html" class="logo">Class<span>R</span></a>
+    <nav class="nav-links" aria-label="ناوبری اصلی">
+        <a href="index.html">خانه</a>
+        <a href="about.html">درباره ما</a>
+        <a href="features.html" class="active">امکانات</a>
+        <a href="#roles">بخش کاربران</a>
+    </nav>
+    <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline">ورود</a>
+        <a href="register.html" class="btn btn-primary">ثبت‌نام</a>
+    </div>
+</header>
+
+<main>
+    <div class="hero">
+        <span class="eyebrow">CLASSR PLATFORM</span>
+        <h1>امکانات <span>ClassR</span></h1>
+        <p>ابزارهایی برای برگزاری کلاس‌های آنلاین، ارتباط بهتر میان کاربران و مدیریت منظم فضای آموزشی.</p>
+        <div class="hero-actions">
+            <a href="#features" class="btn btn-primary">مشاهده امکانات</a>
+            <a href="#roles" class="btn btn-outline">آشنایی با نقش‌ها</a>
+        </div>
+    </div>
+
+    <section id="features">
+        <div class="section-heading">
+            <div class="section-label">FEATURES</div>
+            <h2>امکانات پلتفرم</h2>
+            <p>ابزارهای اصلی موردنیاز برای یک کلاس آنلاین</p>
+        </div>
+        <div class="grid">
+            <article class="card"><div class="icon">🎥</div><h3>کلاس صوتی و تصویری</h3><p>ارتباط صوتی و تصویری میان معلم و دانش‌آموزان در محیط کلاس.</p></article>
+            <article class="card"><div class="icon">💬</div><h3>گفت‌وگوی زنده</h3><p>ارسال پیام و ارتباط با سایر شرکت‌کنندگان کلاس.</p></article>
+            <article class="card"><div class="icon">✋</div><h3>بالا بردن دست</h3><p>دانش‌آموز می‌تواند برای صحبت کردن درخواست خود را ارسال کند.</p></article>
+            <article class="card"><div class="icon">🖥️</div><h3>اشتراک‌گذاری صفحه</h3><p>معلم می‌تواند صفحه نمایش خود را برای شرکت‌کنندگان به اشتراک بگذارد.</p></article>
+            <article class="card"><div class="icon">📁</div><h3>ارسال فایل</h3><p>اشتراک‌گذاری فایل‌ها و منابع آموزشی در محیط کلاس.</p></article>
+            <article class="card"><div class="icon">🔐</div><h3>مدیریت دسترسی</h3><p>کنترل دسترسی کاربران و مدیریت امکانات مختلف کلاس.</p></article>
+        </div>
+    </section>
+
+    <section id="roles">
+        <div class="section-heading">
+            <div class="section-label">USER ROLES</div>
+            <h2>بخش کاربران</h2>
+            <p>هر کاربر، امکانات و سطح دسترسی مخصوص خودش را دارد.</p>
+        </div>
+        <div class="grid">
+            <article class="card role-card">
+                <div class="role-top"><div class="icon">🎓</div><h3>دانش‌آموز</h3></div>
+                <ul>
+                    <li>ورود به کلاس</li>
+                    <li>ارسال پیام</li>
+                    <li>بالا بردن دست</li>
+                    <li>درخواست فعال‌سازی میکروفون</li>
+                    <li>درخواست فعال‌سازی دوربین</li>
+                    <li>گفت‌وگوی خصوصی در صورت مجاز بودن</li>
+                </ul>
+            </article>
+            <article class="card role-card">
+                <div class="role-top"><div class="icon">👨‍🏫</div><h3>معلم</h3></div>
+                <ul>
+                    <li>ساخت و شروع کلاس</li>
+                    <li>اتصال و پذیرش دانش‌آموزان</li>
+                    <li>آپلود فایل و اشتراک‌گذاری صفحه</li>
+                    <li>مدیریت گفت‌وگو و بستن چت</li>
+                    <li>اجازه صحبت و تصویر به دانش‌آموز</li>
+                    <li>فعال یا غیرفعال‌کردن گفت‌وگوی خصوصی</li>
+                </ul>
+            </article>
+            <article class="card role-card">
+                <div class="role-top"><div class="icon">🛡️</div><h3>مدیر</h3></div>
+                <ul>
+                    <li>مدیریت کلاس و اعضای آن</li>
+                    <li>حذف یا خارج‌کردن کاربران از کلاس</li>
+                    <li>مدیریت دسترسی معلم و دانش‌آموز</li>
+                    <li>ارسال پیام مدیریتی</li>
+                    <li>بستن چت یا کلاس در صورت نیاز</li>
+                </ul>
+            </article>
+        </div>
+        <div class="note">سطح دسترسی هر نقش باید هنگام پیاده‌سازی سیستم حساب‌ها و کلاس‌ها در سمت امن برنامه کنترل شود؛ نمایش این موارد در سایت به‌تنهایی مجوز دسترسی ایجاد نمی‌کند.</div>
+    </section>
+
+    <div class="cta">
+        <h2>آماده شروع با ClassR هستید؟</h2>
+        <p>برای ساخت حساب کاربری و آشنایی با محیط ClassR اقدام کنید.</p>
+        <a href="register.html" class="btn btn-primary">ایجاد حساب کاربری</a>
+    </div>
+</main>
+
+<footer>© ClassR — Kian Studio</footer>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فایل‌های کلاس | ClassR</title>
+    <link rel="stylesheet" href="css/panel.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">Class<span>R</span></div>
+
+        <nav>
+            <div class="nav-title">آموزش</div>
+            <a href="dashboard.html" class="nav-link">داشبورد</a>
+            <a href="classroom.html" class="nav-link">کلاس‌ها</a>
+            <a href="files.html" class="nav-link active">فایل‌ها</a>
+            <a href="notifications.html" class="nav-link">اعلان‌ها</a>
+
+            <div class="nav-title">حساب کاربری</div>
+            <a href="profile.html" class="nav-link">پروفایل</a>
+            <a href="settings.html" class="nav-link">تنظیمات</a>
+        </nav>
+
+        <button class="button danger" id="logoutButton">خروج</button>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <h1>فایل‌های کلاس</h1>
+            <div class="user-info" id="username"></div>
+        </header>
+
+        <section class="welcome">
+            <h2>مدیریت فایل‌های آموزشی</h2>
+            <p>فایل‌های مربوط به کلاس‌های خود را مشاهده و مدیریت کنید.</p>
+        </section>
+
+        <section class="card">
+
+            <h3>انتخاب کلاس</h3>
+
+            <select class="input" id="classSelect">
+                <option value="">انتخاب کلاس</option>
+            </select>
+
+            <div id="uploadSection" class="hidden">
+
+                <h3 class="section-title">بارگذاری فایل</h3>
+
+                <input
+                    type="file"
+                    class="input"
+                    id="fileInput"
+                >
+
+                <button class="button" id="uploadButton">
+                    بارگذاری
+                </button>
+
+            </div>
+
+        </section>
+
+        <h2 class="section-title">فایل‌های موجود</h2>
+
+        <section id="fileList" class="grid">
+            <div class="empty">ابتدا یک کلاس انتخاب کنید.</div>
+        </section>
+
+        <div class="footer">ClassR File Management</div>
+
+    </main>
+</div>
+
+<script src="js/session-manager.js"></script>
+<script src="js/class-manager.js"></script>
+<script src="js/file-manager.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+
+    const user = SessionManager.currentUser();
+
+    if (!user) {
+        location.href = "login.html";
+        return;
+    }
+
+    document.getElementById("username").textContent = user.username;
+
+    document.getElementById("logoutButton").onclick = () => {
+        SessionManager.logout();
+        location.href = "login.html";
+    };
+
+    const select = document.getElementById("classSelect");
+    const list = document.getElementById("fileList");
+    const uploadSection = document.getElementById("uploadSection");
+    const fileInput = document.getElementById("fileInput");
+
+    const canUpload = [
+        "teacher",
+        "manager",
+        "owner"
+    ].includes(user.role);
+
+    if (canUpload) {
+        uploadSection.classList.remove("hidden");
+    }
+
+    async function loadFiles() {
+
+        const classId = select.value;
+
+        list.replaceChildren();
+
+        if (!classId) {
+            list.textContent = "ابتدا یک کلاس انتخاب کنید.";
+            list.className = "empty";
+            return;
+        }
+
+        try {
+
+            const files = await FileManager.getClassFiles(classId);
+
+            if (!files.length) {
+                list.textContent = "فایلی برای این کلاس وجود ندارد.";
+                list.className = "empty";
+                return;
+            }
+
+            list.className = "grid";
+
+            files.forEach(file => {
+
+                const card = document.createElement("div");
+                card.className = "card";
+
+                const title = document.createElement("h3");
+                title.textContent = file.name;
+
+                const size = document.createElement("p");
+                size.textContent =
+                    "حجم: " + (file.size / 1024).toFixed(2) + " KB";
+
+                const uploader = document.createElement("p");
+                uploader.textContent =
+                    "بارگذار: " + file.uploaderUsername;
+
+                const download = document.createElement("button");
+                download.className = "button";
+                download.textContent = "دانلود";
+
+                download.onclick = async () => {
+                    try {
+                        await FileManager.downloadFile(file.id);
+                    } catch (error) {
+                        alert(error.message);
+                    }
+                };
+
+                card.append(title, size, uploader, download);
+
+                if (
+                    file.uploaderId === user.id ||
+                    canUpload
+                ) {
+                    const remove = document.createElement("button");
+                    remove.className = "button danger";
+                    remove.textContent = "حذف";
+
+                    remove.onclick = async () => {
+                        try {
+                            await FileManager.deleteFile(file.id);
+                            loadFiles();
+                        } catch (error) {
+                            alert(error.message);
+                        }
+                    };
+
+                    card.appendChild(remove);
+                }
+
+                list.appendChild(card);
+
+            });
+
+        } catch (error) {
+            list.textContent = error.message;
+        }
+    }
+
+    try {
+
+        const classes = await ClassManager.getMyClasses();
+
+        classes.forEach(item => {
+            const option = document.createElement("option");
+
+            option.value = item.id;
+            option.textContent = item.name;
+
+            select.appendChild(option);
+        });
+
+    } catch (error) {
+        list.textContent = error.message;
+    }
+
+    select.addEventListener("change", loadFiles);
+
+    document.getElementById("uploadButton")
+        .addEventListener("click", async () => {
+
+            const classId = select.value;
+            const file = fileInput.files[0];
+
+            if (!classId) {
+                alert("ابتدا کلاس را انتخاب کنید.");
+                return;
+            }
+
+            if (!file) {
+                alert("ابتدا فایل را انتخاب کنید.");
+                return;
+            }
+
+            try {
+
+                await FileManager.uploadFile(file, classId);
+
+                alert("فایل ثبت شد.");
+
+                fileInput.value = "";
+
+                loadFiles();
+
+            } catch (error) {
+                alert(error.message);
+            }
+
+        });
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ClassR | داشبورد دانش‌آموز</title>
+
+    <link rel="stylesheet" href="css/dashboard-student.css">
+</head>
+
+<body data-role="student">
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">C</div>
+                <div>
+                    <h2>ClassR</h2>
+                    <span>آموزش هوشمند</span>
+                </div>
+            </div>
+
+            <div class="sidebar-label">منوی اصلی</div>
+
+            <nav class="navigation">
+
+                <a href="#overview" class="nav-item active">
+                    <span class="nav-icon">⌂</span>
+                    <span>داشبورد</span>
+                </a>
+
+                <a href="#classes" class="nav-item">
+                    <span class="nav-icon">▦</span>
+                    <span>کلاس‌های من</span>
+                </a>
+
+                <a href="#assignments" class="nav-item">
+                    <span class="nav-icon">▤</span>
+                    <span>تکالیف</span>
+                </a>
+
+                <a href="#schedule" class="nav-item">
+                    <span class="nav-icon">▦</span>
+                    <span>برنامه درسی</span>
+                </a>
+
+                <a href="#notifications" class="nav-item">
+                    <span class="nav-icon">♧</span>
+                    <span>اعلان‌ها</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="#settings" class="nav-item">
+                    <span class="nav-icon">⚙</span>
+                    <span>تنظیمات</span>
+                </a>
+
+                <button class="logout-button" id="logoutBtn">
+                    <span>↪</span>
+                    خروج از حساب
+                </button>
+
+            </div>
+
+            <div class="sidebar-footer">
+                ClassR Student Panel
+                <span>Version 1.0</span>
+            </div>
+
+        </aside>
+
+        <!-- Main -->
+        <main class="main-content" id="overview">
+
+            <!-- Topbar -->
+            <header class="topbar">
+
+                <div>
+                    <div class="breadcrumb">پنل دانش‌آموز / داشبورد</div>
+                    <h1>داشبورد</h1>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button class="icon-button" title="اعلان‌ها">
+                        ♧
+                        <span class="notification-dot"></span>
+                    </button>
+
+                    <div class="profile">
+
+                        <div class="avatar" id="userAvatar">د</div>
+
+                        <div class="profile-info">
+                            <strong id="userName">دانش‌آموز</strong>
+                            <span>دانش‌آموز</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- Welcome -->
+            <section class="welcome-card">
+
+                <div class="welcome-content">
+
+                    <span class="welcome-label">به ClassR خوش آمدید</span>
+
+                    <h2>
+                        سلام،
+                        <span id="welcomeName">دانش‌آموز</span>
+                    </h2>
+
+                    <p>
+                        به فضای آموزشی خودت خوش آمدی.
+                        اینجا می‌توانی کلاس‌ها، تکالیف و برنامه درسی‌ات را مدیریت کنی.
+                    </p>
+
+                    <a href="#classes" class="primary-button">
+                        مشاهده کلاس‌های من
+                        <span>←</span>
+                    </a>
+
+                </div>
+
+                <div class="welcome-decoration">
+                    <div class="decoration-circle circle-one"></div>
+                    <div class="decoration-circle circle-two"></div>
+                    <div class="decoration-card">
+                        <span>ClassR</span>
+                        <strong>LEARN<br>BETTER</strong>
+                        <small>Learning Platform</small>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Stats -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>کلاس‌های من</span>
+                        <div class="stat-icon blue">▦</div>
+                    </div>
+                    <strong id="classCount">۰</strong>
+                    <small>کلاس ثبت‌شده</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>تکالیف</span>
+                        <div class="stat-icon orange">▤</div>
+                    </div>
+                    <strong id="assignmentCount">۰</strong>
+                    <small>تکالیف ثبت‌شده</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>اعلان‌ها</span>
+                        <div class="stat-icon green">♧</div>
+                    </div>
+                    <strong id="notificationCount">۰</strong>
+                    <small>اعلان جدید</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>وضعیت حساب</span>
+                        <div class="stat-icon purple">✓</div>
+                    </div>
+                    <strong class="status-text">فعال</strong>
+                    <small>حساب کاربری شما</small>
+                </article>
+
+            </section>
+
+            <!-- Content Grid -->
+            <section class="content-grid">
+
+                <!-- Classes -->
+                <div class="panel classes-panel" id="classes">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>کلاس‌های من</h3>
+                            <p>کلاس‌هایی که در آن‌ها عضو هستی</p>
+                        </div>
+
+                        <span class="panel-count" id="classBadge">۰ کلاس</span>
+
+                    </div>
+
+                    <div class="join-class-box">
+
+                        <div class="join-class-text">
+                            <strong>ورود به کلاس جدید</strong>
+                            <span>کد دریافتی از معلم را وارد کن.</span>
+                        </div>
+
+                        <form id="joinClassForm">
+
+                            <input
+                                type="text"
+                                id="classCodeInput"
+                                placeholder="کد کلاس"
+                                maxlength="30"
+                                required
+                            >
+
+                            <button type="submit">ثبت کد</button>
+
+                        </form>
+
+                        <p id="joinMessage" class="form-message"></p>
+
+                    </div>
+
+                    <div class="class-list" id="classList">
+
+                        <div class="empty-state">
+                            <div class="empty-icon">▦</div>
+                            <strong>هنوز کلاسی نداری</strong>
+                            <p>پس از عضویت در کلاس، اطلاعات آن اینجا نمایش داده می‌شود.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Schedule -->
+                <div class="panel schedule-panel" id="schedule">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>برنامه درسی</h3>
+                            <p>برنامه کلاس‌های شما</p>
+                        </div>
+                    </div>
+
+                    <div class="empty-state compact">
+                        <div class="empty-icon">▦</div>
+                        <strong>برنامه‌ای ثبت نشده</strong>
+                        <p>برنامه کلاس‌ها بعداً اینجا نمایش داده می‌شود.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Assignments -->
+            <section class="panel assignments-panel" id="assignments">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h3>آخرین تکالیف</h3>
+                        <p>تکالیف و فعالیت‌های آموزشی</p>
+                    </div>
+
+                    <span class="panel-count">۰ مورد</span>
+
+                </div>
+
+                <div class="empty-state compact">
+                    <div class="empty-icon">▤</div>
+                    <strong>تکلیفی وجود ندارد</strong>
+                    <p>وقتی معلم تکلیفی ثبت کند، اینجا نمایش داده می‌شود.</p>
+                </div>
+
+            </section>
+
+            <!-- Notifications -->
+            <section class="panel notifications-panel" id="notifications">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h3>اعلان‌های اخیر</h3>
+                        <p>آخرین اطلاع‌رسانی‌های سامانه</p>
+                    </div>
+
+                </div>
+
+                <div class="empty-state compact">
+                    <div class="empty-icon">♧</div>
+                    <strong>اعلان جدیدی نداری</strong>
+                    <p>اعلان‌های جدید در این قسمت نمایش داده می‌شوند.</p>
+                </div>
+
+            </section>
+
+            <!-- Settings -->
+            <section class="panel settings-panel" id="settings">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>حساب کاربری</h3>
+                        <p>اطلاعات حساب شما</p>
+                    </div>
+                </div>
+
+                <div class="account-info">
+
+                    <div>
+                        <span>نام کاربری</span>
+                        <strong id="accountUsername">---</strong>
+                    </div>
+
+                    <div>
+                        <span>نام و نام خانوادگی</span>
+                        <strong id="accountFullName">---</strong>
+                    </div>
+
+                    <div>
+                        <span>نقش حساب</span>
+                        <strong>دانش‌آموز</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                <span>ClassR</span>
+                <span>ساخته شده برای آموزش بهتر</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="js/session-manager.js"></script>
+    <script src="js/dashboard-student.js"></script>
+
+</body>
+</html>

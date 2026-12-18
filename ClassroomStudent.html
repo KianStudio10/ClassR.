@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ClassR | کلاس دانش‌آموز</title>
+
+    <link rel="stylesheet" href="css/classroom-student.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+        <div class="brand">
+            <div class="brand-logo">C</div>
+            <span>ClassR</span>
+        </div>
+
+        <div class="room-info">
+
+            <span class="room-title">کلاس ریاضی</span>
+
+            <span class="live">
+                <i></i>
+                LIVE
+            </span>
+
+        </div>
+
+        <div class="top-actions">
+
+            <span class="room-code">
+                کد کلاس: <strong>CR-2048</strong>
+            </span>
+
+            <div class="user-avatar">S</div>
+
+        </div>
+
+    </header>
+
+
+    <!-- WORKSPACE -->
+    <main class="workspace">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <!-- PEOPLE -->
+            <section class="panel people-panel">
+
+                <div class="panel-heading">
+
+                    <h3>
+                        <i class="fa-solid fa-users"></i>
+                        افراد کلاس
+                    </h3>
+
+                    <span class="badge" id="peopleCount">4</span>
+
+                </div>
+
+                <div class="people-list" id="peopleList">
+
+                    <div class="person">
+
+                        <div class="person-avatar">M</div>
+
+                        <div class="person-info">
+                            <strong>معلم کلاس</strong>
+                            <small>مدرس</small>
+                        </div>
+
+                        <span class="person-status"></span>
+
+                    </div>
+
+                    <div class="person">
+
+                        <div class="person-avatar">S</div>
+
+                        <div class="person-info">
+                            <strong>دانش‌آموز ۱</strong>
+                            <small>دانش‌آموز</small>
+                        </div>
+
+                        <span class="person-status"></span>
+
+                    </div>
+
+                    <div class="person">
+
+                        <div class="person-avatar">A</div>
+
+                        <div class="person-info">
+                            <strong>دانش‌آموز ۲</strong>
+                            <small>دانش‌آموز</small>
+                        </div>
+
+                        <span class="person-status"></span>
+
+                    </div>
+
+                    <div class="person">
+
+                        <div class="person-avatar">K</div>
+
+                        <div class="person-info">
+                            <strong>دانش‌آموز ۳</strong>
+                            <small>دانش‌آموز</small>
+                        </div>
+
+                        <span class="person-status"></span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CHAT -->
+            <section class="panel chat-panel" id="chatSection">
+
+                <div class="panel-heading">
+
+                    <h3>
+                        <i class="fa-solid fa-comments"></i>
+                        گفت‌وگو
+                    </h3>
+
+                    <button class="tool-button" id="closeChatBtn">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+
+                </div>
+
+                <div class="messages" id="messages">
+
+                    <div class="system-message">
+                        به کلاس ClassR خوش آمدید.
+                    </div>
+
+                    <div class="chat-message">
+
+                        <strong>معلم کلاس</strong>
+
+                        <p>سلام به همه دانش‌آموزان!</p>
+
+                        <small>08:00</small>
+
+                    </div>
+
+                </div>
+
+                <form class="message-form" id="messageForm">
+
+                    <input
+                        type="text"
+                        id="messageInput"
+                        placeholder="پیام خود را بنویسید..."
+                        autocomplete="off"
+                    >
+
+                    <button type="submit">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+
+                </form>
+
+            </section>
+
+        </aside>
+
+
+        <!-- STAGE -->
+        <section class="stage">
+
+            <div class="stage-header">
+
+                <div>
+                    <h2>فضای تدریس</h2>
+                    <p>مشاهده محتوای آموزشی معلم</p>
+                </div>
+
+                <div class="connection">
+                    <span></span>
+                    متصل
+                </div>
+
+            </div>
+
+
+            <!-- PRESENTATION -->
+            <div class="presentation">
+
+                <div class="presentation-background">
+
+                    <div class="teacher-screen">
+
+                        <div class="teacher-avatar">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                        </div>
+
+                        <h2>منتظر شروع تدریس هستیم</h2>
+
+                        <p>
+                            تصویر مدرس یا محتوای آموزشی
+                            در این قسمت نمایش داده می‌شود.
+                        </p>
+
+                    </div>
+
+                    <div class="presentation-label">
+                        ClassR Classroom
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- VIDEO STRIP -->
+            <div class="video-strip">
+
+                <div class="mini-video">
+
+                    <div class="mini-avatar">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+
+                    <span>معلم</span>
+
+                </div>
+
+                <div class="mini-video">
+
+                    <div class="mini-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <span>دانش‌آموز ۱</span>
+
+                </div>
+
+                <div class="mini-video">
+
+                    <div class="mini-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <span>دانش‌آموز ۲</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- TOOLBAR -->
+    <footer class="toolbar">
+
+        <button class="tool-button disabled"
+                id="micBtn"
+                title="میکروفون">
+
+            <i class="fa-solid fa-microphone-slash"></i>
+
+        </button>
+
+        <button class="tool-button disabled"
+                id="cameraBtn"
+                title="دوربین">
+
+            <i class="fa-solid fa-video-slash"></i>
+
+        </button>
+
+        <button class="tool-button"
+                id="handBtn"
+                title="درخواست صحبت">
+
+            <i class="fa-solid fa-hand"></i>
+
+        </button>
+
+        <button class="tool-button"
+                id="fileBtn"
+                title="فایل‌ها">
+
+            <i class="fa-solid fa-folder"></i>
+
+        </button>
+
+        <button class="tool-button leave"
+                id="leaveBtn"
+                title="خروج از کلاس">
+
+            <i class="fa-solid fa-phone-slash"></i>
+
+        </button>
+
+    </footer>
+
+</div>
+
+
+<script src="js/classroom-student.js"></script>
+
+</body>
+</html>
