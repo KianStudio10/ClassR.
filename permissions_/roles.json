@@ -1,0 +1,47 @@
+{
+  "version": "1.0",
+  "roles": {
+    "student": {
+      "name": "Student",
+      "permissions": [
+        "join_class",
+        "send_message",
+        "raise_hand",
+        "request_microphone",
+        "request_camera"
+      ]
+    },
+    "teacher": {
+      "name": "Teacher",
+      "permissions": [
+        "join_class",
+        "send_message",
+        "manage_students",
+        "upload_files",
+        "share_screen",
+        "manage_chat",
+        "manage_microphone",
+        "manage_camera",
+        "manage_class"
+      ]
+    },
+    "manager": {
+      "name": "Manager",
+      "permissions": [
+        "join_class",
+        "send_message",
+        "manage_students",
+        "manage_teachers",
+        "manage_chat",
+        "manage_class",
+        "remove_users"
+      ]
+    },
+    "owner": {
+      "name": "Owner",
+      "permissions": [
+        "*"
+      ]
+    }
+  }
+}
