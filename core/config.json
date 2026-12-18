@@ -1,0 +1,11 @@
+{
+  "project": "ClassR",
+  "private_core": "ClassR-P",
+  "account_system": true,
+  "registration": true,
+  "login": true,
+  "recovery": true,
+  "account_deletion": true,
+  "account_format": "Bath",
+  "default_role": "student"
+}
